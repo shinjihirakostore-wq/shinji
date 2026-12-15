@@ -35,6 +35,17 @@
 
     h1, h2, h3, .brand-name { font-family: "Space Grotesk", sans-serif; }
 
+    .desktop-tip {
+      background: rgba(239, 68, 68, 0.1);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 7px 14px;
+      letter-spacing: 0.2px;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -165,7 +176,7 @@
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
-    main { max-width: 1100px; margin: 0 auto; padding: 36px 20px 70px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 70px; }
     .section-view { display: none; animation: fadeSlide 0.4s var(--ease); }
     .section-view.active { display: block; }
 
@@ -219,7 +230,9 @@
       margin-bottom: 10px;
     }
     .card-tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -249,6 +262,23 @@
       gap: 12px;
       margin-bottom: 24px;
     }
+    .stok-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .fire-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.22);
+    }
     .stok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
     .stok-card {
       background: var(--surface);
@@ -257,9 +287,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
     .stok-card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.45); }
+    .stok-card.highlighted {
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35), 0 14px 32px rgba(239, 68, 68, 0.25);
+    }
     .media-box {
       position: relative;
       min-height: 230px;
@@ -349,6 +383,8 @@
     .stok-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .harga { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; font-weight: 700; color: #f87171; }
     .ket { color: var(--muted); font-size: 0.9rem; white-space: pre-line; flex: 1; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .card-actions .btn-red { flex: 1; min-width: 140px; }
 
     .lightbox {
       position: fixed;
@@ -443,6 +479,7 @@
     .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; box-shadow: 0 6px 20px var(--red-glow); }
     .btn-red:hover { filter: brightness(1.08); }
     .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: rgba(239, 68, 68, 0.45); }
     .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .admin-box {
@@ -540,6 +577,8 @@
   </style>
 </head>
 <body>
+  <div class="desktop-tip">gunakan mode desktop untuk pengalaman yang lebih baik</div>
+
   <header>
     <div class="nav-wrap">
       <a href="#about" class="brand" data-nav="about">
@@ -560,7 +599,6 @@
     </div>
     <button class="drawer-link active" data-nav="about">About</button>
     <button class="drawer-link" data-nav="stok">Stok</button>
-    <button class="drawer-link" data-nav="admin">Panel Admin</button>
     <div class="status-pill">
       <span class="dot" id="statusDot"></span>
       <span id="statusText">Menghubungkan ke Realtime DB...</span>
@@ -624,11 +662,22 @@
 
     <section class="section-view" id="view-stok">
       <div class="stok-header">
-        <div>
-          <div class="card-tag">Katalog Real-Time</div>
-          <h2>Daftar Stok Tersedia</h2>
+        <div class="stok-title-wrap">
+          <div class="fire-badge-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="card-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+              Cek Stok Real-Time
+            </div>
+            <h2>Daftar Stok Tersedia</h2>
+          </div>
         </div>
-        <button type="button" class="btn btn-ghost" id="quickAdminBtn">+ Upload Stok (Admin)</button>
       </div>
       <div class="stok-grid" id="stokList">
         <p style="color: var(--muted);">Memuat stok...</p>
@@ -729,7 +778,8 @@
     import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const WA_NUMBER = "6283185446992";
-    const ADMIN_PIN = "578911"; // Ganti PIN kamu di sini
+    const ADMIN_PIN = "578911";
+    const ADMIN_SECRET_HASH = "#admin-sh578911";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkFv_Msj27BHfpBX1eUOWxOuvgdvKvy4Y",
@@ -762,15 +812,25 @@
       backdrop.classList.toggle("open", open);
     }
 
-    function navigateTo(target) {
+    function navigateTo(target, updateHash = true) {
       if (!views[target]) return;
       Object.values(views).forEach((el) => el.classList.remove("active"));
       views[target].classList.add("active");
       document.querySelectorAll(".drawer-link").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.nav === target);
       });
+      const currentHash = window.location.hash || "";
+      if (updateHash && target !== "admin" && !currentHash.startsWith("#stok=")) {
+        history.replaceState(null, "", `#${target}`);
+      }
       setDrawer(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function checkSecretAdminRoute() {
+      if ((window.location.hash || "") === ADMIN_SECRET_HASH) {
+        navigateTo("admin", false);
+      }
     }
 
     openMenu.addEventListener("click", () => setDrawer(true));
@@ -778,10 +838,14 @@
     backdrop.addEventListener("click", () => setDrawer(false));
     navButtons.forEach((btn) => btn.addEventListener("click", (e) => {
       e.preventDefault();
+      if ((window.location.hash || "").startsWith("#stok=")) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
       navigateTo(btn.dataset.nav);
     }));
-    document.getElementById("quickAdminBtn").addEventListener("click", () => navigateTo("admin"));
     document.getElementById("heroLihatStokBtn").addEventListener("click", () => navigateTo("stok"));
+
+    checkSecretAdminRoute();
 
     function fileToCompressedDataUrl(file, totalCount = 1) {
       return new Promise((resolve, reject) => {
@@ -942,6 +1006,8 @@
       adminFormBox.style.display = "none";
       adminLockBox.style.display = "block";
       document.getElementById("pinInput").value = "";
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      navigateTo("about", false);
     });
 
     const uploadForm = document.getElementById("uploadForm");
@@ -966,6 +1032,7 @@
         compressedPhotos = [];
         updatePhotoPreviewUI();
         alert("Stok berhasil dipublikasikan!");
+        history.replaceState(null, "", window.location.pathname + window.location.search);
         navigateTo("stok");
       } catch (err) {
         alert("Gagal upload: " + err.message);
@@ -986,7 +1053,23 @@
       }[m]));
     }
 
-    function bindStockCarousels() {
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const input = document.createElement("input");
+      input.value = text;
+      input.setAttribute("readonly", "");
+      input.style.position = "absolute";
+      input.style.left = "-9999px";
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+
+    function bindStockActions() {
       document.querySelectorAll(".stok-card").forEach((card) => {
         const track = card.querySelector(".media-track");
         const slides = Array.from(card.querySelectorAll(".media-slide"));
@@ -1004,29 +1087,62 @@
           });
         });
 
-        if (!track || slides.length <= 1) return;
-
-        let activeSlide = 0;
-        const goToSlide = (idx) => {
-          activeSlide = ((idx % slides.length) + slides.length) % slides.length;
-          track.scrollTo({ left: activeSlide * track.clientWidth, behavior: "smooth" });
-          dots.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
-        };
-
-        if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(activeSlide - 1); });
-        if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(activeSlide + 1); });
-        dots.forEach((dot, i) => dot.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(i); }));
-
-        track.addEventListener("scroll", () => {
-          if (!track.clientWidth) return;
-          const idx = Math.round(track.scrollLeft / track.clientWidth);
-          if (idx !== activeSlide && idx >= 0 && idx < slides.length) {
-            activeSlide = idx;
+        if (track && slides.length > 1) {
+          let activeSlide = 0;
+          const goToSlide = (idx) => {
+            activeSlide = ((idx % slides.length) + slides.length) % slides.length;
+            track.scrollTo({ left: activeSlide * track.clientWidth, behavior: "smooth" });
             dots.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
+          };
+
+          if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(activeSlide - 1); });
+          if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(activeSlide + 1); });
+          dots.forEach((dot, i) => dot.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(i); }));
+
+          track.addEventListener("scroll", () => {
+            if (!track.clientWidth) return;
+            const idx = Math.round(track.scrollLeft / track.clientWidth);
+            if (idx !== activeSlide && idx >= 0 && idx < slides.length) {
+              activeSlide = idx;
+              dots.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
+            }
+          }, { passive: true });
+        }
+      });
+
+      document.querySelectorAll(".copy-link-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const url = btn.dataset.url;
+          try {
+            await copyToClipboard(url);
+            const prevLabel = btn.textContent;
+            btn.textContent = "Tersalin!";
+            setTimeout(() => { btn.textContent = prevLabel; }, 1600);
+          } catch {
+            alert("Gagal menyalin otomatis. Link: " + url);
           }
-        }, { passive: true });
+        });
       });
     }
+
+    function scrollToHashStock() {
+      const hash = window.location.hash || "";
+      if (!hash.startsWith("#stok=")) return;
+      const targetId = decodeURIComponent(hash.slice(6));
+      const el = document.getElementById(`stok-${targetId}`);
+      if (!el) return;
+      navigateTo("stok", false);
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("highlighted");
+        setTimeout(() => el.classList.remove("highlighted"), 2400);
+      }, 120);
+    }
+
+    window.addEventListener("hashchange", () => {
+      checkSecretAdminRoute();
+      scrollToHashStock();
+    });
 
     onValue(stokRef, (snapshot) => {
       statusDot.style.background = "#22c55e";
@@ -1045,9 +1161,10 @@
           const imgs = Array.isArray(item.photos) && item.photos.length ? item.photos : [];
           const pesanWa = encodeURIComponent(`Halo Shinji Hirako, saya mau beli stok: ${item.judul} (${item.harga})`);
           const waUrl = `https://wa.me/${WA_NUMBER}?text=${pesanWa}`;
+          const shareUrl = `${window.location.origin}${window.location.pathname}#stok=${encodeURIComponent(item.id)}`;
           const multi = imgs.length > 1;
           return `
-            <article class="stok-card" data-stock-idx="${idx}">
+            <article class="stok-card" id="stok-${escapeHtml(item.id)}" data-stock-idx="${idx}">
               <div class="media-box">
                 <div class="media-track">
                   ${imgs.map((src, sIdx) => `
@@ -1069,12 +1186,16 @@
                 <h3>${escapeHtml(item.judul)}</h3>
                 <div class="harga">${escapeHtml(item.harga)}</div>
                 <p class="ket">${escapeHtml(item.keterangan)}</p>
-                <a class="btn btn-red" href="${waUrl}" target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
+                <div class="card-actions">
+                  <a class="btn btn-red" href="${waUrl}" target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
+                  <button type="button" class="btn btn-ghost copy-link-btn" data-url="${escapeHtml(shareUrl)}">Salin Link</button>
+                </div>
               </div>
             </article>
           `;
         }).join("");
-        bindStockCarousels();
+        bindStockActions();
+        scrollToHashStock();
       }
 
       adminManageList.innerHTML = items.length
@@ -1084,7 +1205,7 @@
                 <strong>${escapeHtml(item.judul)}</strong>
                 <div style="font-size: 0.85rem; color: #f87171;">${escapeHtml(item.harga)}</div>
               </div>
-              <button class="btn btn-danger del-btn" data-id="${item.id}">Hapus</button>
+              <button class="btn btn-danger del-btn" data-id="${escapeHtml(item.id)}">Hapus</button>
             </div>
           `).join("")
         : `<p style="color: var(--muted); font-size: 0.9rem;">Belum ada item tersimpan.</p>`;
