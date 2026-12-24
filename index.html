@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0b0f" />
-  <title>Shinji Hirako Store — Katalog & Portofolio</title>
+  <title>Shinji Hirako Store — Pusat Akun Idaman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -78,10 +78,10 @@
     .card.ready:hover { border-color: rgba(251, 191, 36, 0.55); transform: translateY(-2px); }
     .card.highlight { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
     .card.sold { opacity: 0.7; }
-    .media { position: relative; aspect-ratio: 1 / 1; background: #08080b; }
+    .media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #08080b; }
     .track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .track::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
-    .track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: start; }
+    .track img { flex: 0 0 100%; width: 100%; height: 100%; min-width: 0; object-fit: cover; scroll-snap-align: start; cursor: zoom-in; }
     .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 1.2rem; cursor: pointer; z-index: 3; }
     .arrow.prev { left: 6px; }
     .arrow.next { right: 6px; }
@@ -115,14 +115,14 @@
     .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
     .close { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); font-size: 1.3rem; cursor: pointer; }
     .gallery { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .gallery img { height: 180px; max-width: none; border-radius: 12px; background: #08080b; cursor: zoom-in; }
+    .gallery img { width: 200px; height: 150px; flex-shrink: 0; object-fit: cover; border-radius: 12px; background: #08080b; cursor: zoom-in; }
     .detail-desc { white-space: pre-line; background: var(--bg); border-radius: 14px; padding: 14px; font-size: 0.9rem; margin-bottom: 14px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; }
     .lightbox { z-index: 110; background: #050507; flex-direction: column; padding: 12px; gap: 10px; }
     .lightbox.open { display: flex; }
     .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .lb-stage { position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; }
-    .lb-stage img { max-height: 100%; object-fit: contain; transition: transform 0.2s; cursor: zoom-in; }
+    .lb-stage { container-type: size; position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; }
+    .lb-stage img { max-width: 100%; max-height: 100cqh; object-fit: contain; transition: transform 0.2s; cursor: zoom-in; }
     .lb-thumbs { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; }
     .lb-thumbs img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; opacity: 0.5; cursor: pointer; flex-shrink: 0; }
     .lb-thumbs img.active { border-color: var(--gold); opacity: 1; }
@@ -217,9 +217,9 @@
 
     <section class="view" id="view-about">
       <div class="hero">
-        <span class="tag">Est. Desember 2025</span>
+        <span class="tag">Since Desember 2025</span>
         <h1>Portofolio &amp; Katalog <b>Shinji Hirako</b></h1>
-        <p>Katalog akun terkurasi dengan pembaruan stok real-time, transaksi cepat, dan alur pemesanan langsung.</p>
+        <p>Website stok akun dengan pembaruan yang stok cepat, transaksi cepat, dan alur pemesanan langsung.</p>
         <div class="row">
           <button type="button" class="btn gold" data-nav="stok">Lihat Stok</button>
           <a class="btn" href="https://whatsapp.com/channel/0029Vb7IDQlDjiOUlVXpYs14" target="_blank" rel="noopener noreferrer">Saluran Stok WA</a>
@@ -284,7 +284,7 @@
                 <div class="quick">
                   <button type="button">PROMO</button>
                   <button type="button">FLASH SALE</button>
-                  <button type="button">CUCI GUDANG</button>
+                  <button type="button">MURMER</button>
                 </div>
               </div>
             </div>
@@ -294,8 +294,8 @@
                 <option value="">Tanpa Badge</option>
                 <option>NEGO</option>
                 <option>HOT</option>
-                <option>ALL UNBIND</option>
-                <option>FAST RESPONSE</option>
+                <option>FRESH</option>
+                <option>SAFETY</option>
               </select>
             </div>
             <div class="field">
@@ -390,7 +390,7 @@
     const ADMIN_ROUTE = "#admin-sh578911";
 
     const app = initializeApp({
-      apiKey: "AIzaSyCkFv_Msj27BHfpBX1eUOWxOuvgdvKvy4Y",
+      apiKey: "AIzaSyCkFv_Msj27BHFpBX1eUOWxOuvgdvKvy4Y",
       authDomain: "panel-stok.firebaseapp.com",
       databaseURL: "https://panel-stok-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "panel-stok",
@@ -529,6 +529,11 @@
         const next = (now + (arrow.classList.contains("next") ? 1 : -1) + total) % total;
         track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
         return;
+      }
+      // Pencet foto = lihat utuh (tidak terpotong)
+      if (!item.sold && e.target.closest(".track")) {
+        const index = [...e.target.closest(".track").children].indexOf(e.target);
+        return openLightbox(item.photos, Math.max(0, index), item.judul);
       }
       if (!e.target.closest("a, button")) openDetail(item);
     });
