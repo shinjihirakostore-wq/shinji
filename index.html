@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shinji Hirako Store — Stok Idaman</title>
+  <title>Shinji Hirako Store — Stok Akun Idaman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,13 +12,12 @@
       --bg: #08080a;
       --surface: #121215;
       --surface-2: #1a1a1f;
-      --border: rgba(245, 158, 11, 0.16);
+      --border: rgba(245, 158, 11, 0.18);
       --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f8f8fa;
       --muted: #a1a1aa;
       --gold: #f59e0b;
       --gold-light: #fbbf24;
-      --gold-dark: #b45309;
       --gold-glow: rgba(245, 158, 11, 0.28);
       --red: #ef4444;
       --green: #22c55e;
@@ -42,10 +41,9 @@
 
     h1, h2, h3, .brand-name { font-family: "Space Grotesk", sans-serif; }
 
-    /* Banner Mode Desktop */
     .desktop-tip {
-      background: linear-gradient(90deg, rgba(180, 83, 9, 0.22), rgba(245, 158, 11, 0.18), rgba(180, 83, 9, 0.22));
-      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      background: linear-gradient(90deg, rgba(180, 83, 9, 0.24), rgba(245, 158, 11, 0.2), rgba(180, 83, 9, 0.24));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.32);
       color: #fde68a;
       font-size: 0.76rem;
       font-weight: 600;
@@ -54,13 +52,12 @@
       letter-spacing: 0.3px;
     }
 
-    /* Header & Navigasi */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
-      background: rgba(8, 8, 10, 0.86);
+      background: rgba(8, 8, 10, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
@@ -72,692 +69,222 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #fbbf24, #b45309);
-      color: #09090b;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      box-shadow: 0 0 18px var(--gold-glow);
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(251, 191, 36, 0.5); box-shadow: 0 0 16px var(--gold-glow); background: #18181b;
     }
     .brand-name { font-weight: 700; letter-spacing: 0.4px; font-size: 1.05rem; }
     .brand-name span { color: var(--gold-light); }
 
-    .header-tabs {
-      display: none;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-tabs { display: none; align-items: center; gap: 8px; }
     .tab-pill {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.25s var(--ease);
+      padding: 8px 16px; border-radius: 999px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
-    .tab-pill:hover { color: var(--text); }
-    .tab-pill.active {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: var(--gold-light);
-    }
+    .tab-pill.active { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: var(--gold-light); }
 
     .menu-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: 0.25s var(--ease);
+      width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--gold-light); display: grid; place-items: center; cursor: pointer;
     }
-    .menu-btn:hover { border-color: var(--gold); background: rgba(245, 158, 11, 0.12); }
     .lines { width: 18px; display: grid; gap: 4px; }
     .lines span { display: block; height: 2px; background: var(--gold-light); border-radius: 2px; }
 
-    /* Drawer Mobile */
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s var(--ease);
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); z-index: 60;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(300px, 84vw);
-      height: 100vh;
-      background: #0e0e12;
-      border-left: 1px solid rgba(245, 158, 11, 0.28);
-      padding: 22px 18px;
-      transform: translateX(100%);
-      transition: transform 0.36s var(--ease);
-      z-index: 70;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      position: fixed; top: 0; right: 0; width: min(300px, 84vw); height: 100vh;
+      background: #0e0e12; border-left: 1px solid rgba(245, 158, 11, 0.28); padding: 22px 18px;
+      transform: translateX(100%); transition: transform 0.36s var(--ease); z-index: 70;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 6px;
-    }
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1.25rem;
-      display: grid;
-      place-items: center;
-    }
-    .drawer-link {
-      padding: 13px 16px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: 0.25s var(--ease);
-    }
-    .drawer-link:hover, .drawer-link.active {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold-light);
-    }
-    .status-pill {
-      margin-top: auto;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); margin-bottom: 6px; }
+    .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1.25rem; display: grid; place-items: center; }
+    .drawer-link { padding: 13px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-soft); color: var(--text); font-family: inherit; font-size: 0.95rem; font-weight: 600; text-align: left; cursor: pointer; }
+    .drawer-link.active { border-color: var(--gold); background: rgba(245, 158, 11, 0.14); color: var(--gold-light); }
+    .status-pill { margin-top: auto; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-soft); font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
-    /* Main Content */
-    main { max-width: 1180px; margin: 0 auto; padding: 22px 12px 72px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 18px 12px 72px; }
     .section-view { display: none; animation: fadeSlide 0.35s var(--ease); }
     .section-view.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .store-banner {
+      position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 18px; background: linear-gradient(135deg, #1b1508 0%, #0e0e12 100%); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
+    .store-banner img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+    .store-banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(8, 8, 10, 0.88) 0%, rgba(8, 8, 10, 0.42) 60%, rgba(8, 8, 10, 0.25) 100%);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; flex-wrap: wrap;
+    }
+    .store-banner-title { font-size: clamp(1.1rem, 3vw, 1.55rem); font-weight: 700; color: #fff; }
+    .store-banner-title span { color: var(--gold-light); }
+    .store-banner-sub { font-size: 0.82rem; color: #e4e4e7; }
 
-    /* Stok Header */
-    .stok-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding: 0 2px;
-    }
-    .stok-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .stok-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .stok-title-wrap { display: flex; align-items: center; gap: 12px; }
     .fire-badge-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(180, 83, 9, 0.2));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(180, 83, 9, 0.22));
+      border: 1px solid rgba(245, 158, 11, 0.45); color: var(--gold-light); display: grid; place-items: center; flex-shrink: 0;
     }
-    .card-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-    .stok-header h2 { font-size: clamp(1.25rem, 3.5vw, 1.7rem); line-height: 1.2; }
+    .card-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-light); font-weight: 700; }
 
-    /* Stok Grid: HP = 2 kolom, Desktop = 3 kolom */
-    .stok-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    .filter-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex-shrink: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
+    .filter-btn.active { background: linear-gradient(135deg, #fbbf24, #d97706); color: #09090b; border-color: transparent; box-shadow: 0 4px 14px var(--gold-glow); }
+
+    .stok-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .stok-card {
-      background: linear-gradient(180deg, #16161b 0%, #0f0f13 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      background: linear-gradient(180deg, #16161b 0%, #0f0f13 100%); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .stok-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(245, 158, 11, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-    }
-    .stok-card.highlighted {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 14px 32px rgba(245, 158, 11, 0.28);
-    }
-    .stok-card.is-sold {
-      border-color: rgba(239, 68, 68, 0.35);
-      opacity: 0.88;
-    }
+    .stok-card.ready-card { cursor: pointer; }
+    .stok-card.ready-card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.6); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); }
+    .stok-card.highlighted { border-color: var(--gold-light); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.5), 0 14px 32px rgba(245, 158, 11, 0.3); }
+    .stok-card.is-sold { border-color: rgba(239, 68, 68, 0.35); opacity: 0.85; cursor: not-allowed; user-select: none; }
 
-    .media-box {
-      position: relative;
-      height: 165px;
-      background: radial-gradient(circle at center, #201e1a 0%, #0a0a0c 100%);
-      overflow: hidden;
-    }
-    .media-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
+    .media-box { position: relative; height: 165px; background: radial-gradient(circle at center, #201e1a 0%, #0a0a0c 100%); overflow: hidden; }
+    .media-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     .media-track::-webkit-scrollbar { display: none; }
-    .media-slide {
-      position: relative;
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      cursor: zoom-in;
-    }
-    .media-slide img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      user-select: none;
-    }
+    .media-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 4px; }
+    .media-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
 
-    /* Stempel SOLD Besar Merah Membentang */
-    .sold-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      background: rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    .sold-overlay { position: absolute; inset: 0; z-index: 4; background: rgba(0, 0, 0, 0.52); display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
     .sold-ribbon {
-      width: 125%;
-      text-align: center;
-      background: rgba(220, 38, 38, 0.9);
-      border-top: 2px solid #fca5a5;
-      border-bottom: 2px solid #fca5a5;
-      color: #ffffff;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 3px;
-      padding: 6px 0;
-      transform: rotate(-10deg);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      width: 130%; text-align: center; background: rgba(220, 38, 38, 0.94);
+      border-top: 2px solid #fca5a5; border-bottom: 2px solid #fca5a5; color: #ffffff;
+      font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; font-weight: 800; letter-spacing: 3px;
+      padding: 6px 0; transform: rotate(-10deg); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     }
 
     .slide-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      background: rgba(9, 9, 11, 0.8);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 5;
-      font-size: 1.1rem;
-      line-height: 1;
-      transition: 0.2s var(--ease);
+      position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(9, 9, 11, 0.82); color: var(--gold-light);
+      display: grid; place-items: center; cursor: pointer; z-index: 5; font-size: 1.1rem;
     }
-    .slide-nav:hover { background: var(--gold); color: #09090b; }
     .slide-prev { left: 6px; }
     .slide-next { right: 6px; }
-    .slide-dots {
-      position: absolute;
-      bottom: 6px;
-      left: 8px;
-      display: flex;
-      gap: 4px;
-      z-index: 5;
-    }
-    .slide-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-    }
+    .slide-dots { position: absolute; bottom: 6px; left: 8px; display: flex; gap: 4px; z-index: 5; }
+    .slide-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.35); border: none; padding: 0; }
     .slide-dot.active { width: 14px; background: var(--gold-light); }
     .foto-count {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(9, 9, 11, 0.84);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 600;
-      z-index: 5;
+      position: absolute; top: 6px; right: 6px; background: rgba(9, 9, 11, 0.86);
+      border: 1px solid rgba(245, 158, 11, 0.38); color: #fde68a; padding: 2px 7px; border-radius: 999px; font-size: 0.66rem; font-weight: 600; z-index: 5;
     }
 
-    .stok-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .status-chip {
-      align-self: flex-start;
-      font-size: 0.64rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--gold-light);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-    .status-chip.sold {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-    .stok-body h3 {
-      font-size: 0.86rem;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .harga {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
-    .ket {
-      color: var(--muted);
-      font-size: 0.74rem;
-      white-space: pre-line;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-    .card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 6px;
-    }
+    .stok-body { padding: 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .status-chip { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 7px; border-radius: 6px; background: rgba(245, 158, 11, 0.16); color: var(--gold-light); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .status-chip.sold { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .badge-chip { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: #e4e4e7; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .stok-body h3 { font-size: 0.86rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .harga-wrap { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .harga-coret { font-size: 0.72rem; color: var(--muted); text-decoration: line-through; }
+    .harga { font-family: "Space Grotesk", sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--gold-light); }
+    .ket { color: var(--muted); font-size: 0.74rem; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+    .card-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s var(--ease), filter 0.2s, border-color 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px;
+      border-radius: 10px; border: none; font-family: inherit; font-weight: 700; font-size: 0.78rem;
+      cursor: pointer; text-decoration: none; transition: transform 0.2s var(--ease), filter 0.2s;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #09090b;
-      box-shadow: 0 4px 16px var(--gold-glow);
-    }
-    .btn-gold:hover { filter: brightness(1.08); }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #09090b; box-shadow: 0 4px 14px var(--gold-glow); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-    .btn-sold-toggle {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      filter: grayscale(0.4);
-    }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-sold-toggle { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* About Section */
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .hero-title { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin-bottom: 12px; }
-    .hero-title span { color: var(--gold-light); }
-    .hero-sub { color: var(--muted); max-width: 660px; margin-bottom: 20px; font-size: 0.95rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px; }
-    .hero-actions .btn { padding: 12px 18px; font-size: 0.9rem; }
+    .detail-modal { position: fixed; inset: 0; z-index: 90; background: rgba(5, 5, 7, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .detail-modal.open { display: flex; }
+    .detail-card { width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; background: #121216; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 18px; padding: 18px; }
+    .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .detail-gallery { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .detail-gallery img { height: 170px; border-radius: 10px; border: 1px solid var(--border); background: #09090b; cursor: zoom-in; flex-shrink: 0; }
+    .detail-ket { white-space: pre-line; color: #e4e4e7; font-size: 0.92rem; background: #0b0b0e; border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .detail-actions .btn { padding: 11px 16px; font-size: 0.88rem; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-    }
-    .card:hover { transform: translateY(-4px); border-color: rgba(245, 158, 11, 0.5); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-    }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: #d4d4d8; font-size: 0.92rem; }
-
-    /* Lightbox dengan Swipe & Tombol X Besar */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 5, 7, 0.96);
-      backdrop-filter: blur(12px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px;
-      gap: 10px;
-    }
+    .lightbox { position: fixed; inset: 0; z-index: 110; background: rgba(5, 5, 7, 0.96); backdrop-filter: blur(12px); display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px; gap: 10px; }
     .lightbox.open { display: flex; }
-    .lightbox-top {
-      width: 100%;
-      max-width: 1040px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .lightbox-top { width: 100%; max-width: 1040px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .lightbox-title { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); }
     .lightbox-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .lightbox-close-big {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 2px solid #fca5a5;
-      background: #dc2626;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px;
+      border-radius: 12px; border: 2px solid #fca5a5; background: #dc2626; color: #ffffff;
+      font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer;
     }
-    .lightbox-stage {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      max-width: 1040px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: #0b0b0e;
-      padding: 10px;
-      touch-action: pan-y pinch-zoom;
-    }
-    .lightbox-stage img {
-      max-width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: 10px;
-      transition: transform 0.22s var(--ease);
-      transform-origin: center center;
-      user-select: none;
-    }
-    .lightbox-stage .slide-nav {
-      width: 38px;
-      height: 38px;
-      font-size: 1.4rem;
-    }
-    .lightbox-bottom {
-      width: 100%;
-      max-width: 1040px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
+    .lightbox-stage { position: relative; flex: 1; width: 100%; max-width: 1040px; display: flex; align-items: center; justify-content: center; overflow: auto; border-radius: 16px; border: 1px solid var(--border); background: #0b0b0e; padding: 10px; touch-action: pan-y pinch-zoom; }
+    .lightbox-stage img { max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 10px; transition: transform 0.22s var(--ease); transform-origin: center center; }
+    .lightbox-stage .slide-nav { width: 38px; height: 38px; font-size: 1.4rem; }
+    .lightbox-bottom { width: 100%; max-width: 1040px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .lightbox-hint { font-size: 0.74rem; color: var(--muted); text-align: center; }
-    .lightbox-thumbs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 4px;
-    }
-    .lightbox-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 2px solid transparent;
-      opacity: 0.55;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .lightbox-thumbs { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+    .lightbox-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 2px solid transparent; opacity: 0.55; cursor: pointer; flex-shrink: 0; }
     .lightbox-thumb.active { border-color: var(--gold-light); opacity: 1; }
 
-    /* Admin Panel */
-    .admin-box {
-      max-width: 720px;
-      background: var(--surface);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
+    .hero-badge { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #fde68a; font-size: 0.78rem; font-weight: 600; margin-bottom: 14px; }
+    .hero-title { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin-bottom: 12px; }
+    .hero-title span { color: var(--gold-light); }
+    .hero-sub { color: var(--muted); max-width: 660px; margin-bottom: 20px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .hero-actions .btn { padding: 12px 18px; font-size: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .card-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.38); color: var(--gold-light); display: grid; place-items: center; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: #d4d4d8; font-size: 0.92rem; }
+
+    .admin-box { max-width: 740px; background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius); padding: 20px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: #fde68a; }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #fde68a; }
+    .field input, .field textarea, .field select { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.92rem; }
     .upload-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .photo-meta { font-size: 0.8rem; color: var(--gold-light); font-weight: 600; }
     .preview-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 10px; }
-    .preview-item {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0b0b0e;
-    }
+    .preview-item { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #0b0b0e; }
     .preview-item img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
-    .preview-remove {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: none;
-      background: #dc2626;
-      color: #fff;
-      font-size: 0.9rem;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .admin-list { margin-top: 24px; display: grid; gap: 10px; }
-    .admin-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border-soft);
-      flex-wrap: wrap;
-    }
-    .admin-item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preview-remove { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 999px; border: none; background: #dc2626; color: #fff; font-size: 0.9rem; cursor: pointer; display: grid; place-items: center; }
+    .admin-list { margin-top: 16px; display: grid; gap: 10px; }
+    .admin-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border-soft); flex-wrap: wrap; }
+    .admin-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .auth-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: #0a0a0d;
-      padding: 26px 16px;
-      text-align: center;
-    }
-    .socials { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: 0.25s var(--ease);
-    }
-    .social-link:hover { border-color: var(--gold-light); background: rgba(245, 158, 11, 0.12); transform: translateY(-2px); }
+    footer { border-top: 1px solid var(--border); background: #0a0a0d; padding: 26px 16px; text-align: center; }
+    .socials { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .social-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--gold-light); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
     footer p { color: var(--muted); font-size: 0.8rem; }
 
-    /* Desktop: 3 Kolom & Navigasi Bar */
     @media (min-width: 768px) {
-      main { padding: 32px 24px 80px; }
+      main { padding: 28px 24px 80px; }
       .header-tabs { display: flex; }
-      .stok-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-      }
-      .media-box { height: 240px; }
+      .stok-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .media-box { height: 235px; }
       .sold-ribbon { font-size: 1.9rem; padding: 8px 0; }
       .stok-body { padding: 16px; gap: 8px; }
       .stok-body h3 { font-size: 1.05rem; }
-      .harga { font-size: 1.2rem; }
-      .ket { font-size: 0.86rem; }
+      .harga { font-size: 1.18rem; }
+      .ket { font-size: 0.85rem; }
       .card-actions { flex-direction: row; }
       .card-actions .btn-gold { flex: 1; }
       .btn { font-size: 0.86rem; padding: 10px 14px; }
@@ -770,15 +297,13 @@
   <header>
     <div class="nav-wrap">
       <a href="#stok" class="brand" data-nav="stok">
-        <div class="brand-mark">SH</div>
+        <img src="https://ibb.co.com/k6DBxb94" alt="Logo Shinji Hirako Store" class="brand-logo" onerror="this.style.display='none';" />
         <span class="brand-name">Shinji <span>Hirako</span></span>
       </a>
-
       <nav class="header-tabs" aria-label="Navigasi Utama">
         <button type="button" class="tab-pill active" data-nav="stok">Stok</button>
         <button type="button" class="tab-pill" data-nav="about">About</button>
       </nav>
-
       <button class="menu-btn" id="openMenu" aria-label="Buka Menu">
         <div class="lines"><span></span><span></span><span></span></div>
       </button>
@@ -800,8 +325,18 @@
   </aside>
 
   <main>
-    <!-- MENU 1: STOK (TAMPIL PERTAMA) -->
     <section class="section-view active" id="view-stok">
+      <div class="store-banner">
+        <img src="https://ibb.co.com/fdT829Sb" alt="Banner Shinji Hirako Store" onerror="this.style.opacity='0.15';" />
+        <div class="store-banner-overlay">
+          <div>
+            <div class="store-banner-title">Shinji <span>Hirako</span> Store</div>
+            <div class="store-banner-sub">Update stok real-time &bull; Aman &amp; terpercaya</div>
+          </div>
+          <a class="btn btn-gold" href="https://whatsapp.com/channel/0029Vb7IDQlDjiOUlVXpYs14" target="_blank" rel="noopener noreferrer">Saluran Stok WA</a>
+        </div>
+      </div>
+
       <div class="stok-header">
         <div class="stok-title-wrap">
           <div class="fire-badge-icon" aria-hidden="true">
@@ -810,15 +345,17 @@
             </svg>
           </div>
           <div>
-            <div class="card-tag">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
-              </svg>
-              Cek Stok Real-Time
-            </div>
+            <div class="card-tag">Cek Stok Real-Time</div>
             <h2>Daftar Stok Tersedia</h2>
           </div>
         </div>
+      </div>
+
+      <div class="filter-bar" id="priceFilterBar" role="tablist" aria-label="Filter Harga">
+        <button type="button" class="filter-btn active" data-tier="all">All</button>
+        <button type="button" class="filter-btn" data-tier="pelajar">Dana Pelajar (&lt; 100rb)</button>
+        <button type="button" class="filter-btn" data-tier="normal">Normal (100rb–349rb)</button>
+        <button type="button" class="filter-btn" data-tier="sultan">Sultan (350rb+)</button>
       </div>
 
       <div class="stok-grid" id="stokList">
@@ -826,83 +363,80 @@
       </div>
     </section>
 
-    <!-- MENU 2: ABOUT -->
     <section class="section-view" id="view-about">
-      <div class="hero-badge">Since Desember 2025 &bull; Shinji Hirako Store</div>
+      <div class="hero-badge">Est. Desember 2025 &bull; Shinji Hirako Store</div>
       <h1 class="hero-title">Portofolio &amp; Katalog <span>Shinji Hirako</span></h1>
-      <p class="hero-sub">website stok akun dengan pembaruan stok real-time, transaksi cepat, dan alur pemesanan langsung.</p>
+      <p class="hero-sub">Katalog akun terkurasi dengan pembaruan stok real-time, transaksi cepat, dan alur pemesanan langsung.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-gold" id="heroLihatStokBtn">Lihat Stok</button>
+        <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029Vb7IDQlDjiOUlVXpYs14" target="_blank" rel="noopener noreferrer">Saluran Stok WA</a>
         <a class="btn btn-ghost" href="https://wa.me/6283185446992" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
       </div>
 
       <div class="grid-3">
         <article class="card">
-          <div class="card-top">
-            <div class="card-tag">Profile</div>
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-            </div>
-          </div>
+          <div class="card-top"><div class="card-tag">Profile</div><div class="card-icon">SH</div></div>
           <h3>Perjalanan Store</h3>
           <p>Shinji Hirako store adalah store yang telah berdiri sejak desember tahun 2025, dengan nama store yang dulu dikenal Icaanz Store Atau Icaanz Market dan telah sampai dengan nama sekarang yaitu Shinji Hirako</p>
         </article>
-
         <article class="card">
-          <div class="card-top">
-            <div class="card-tag">Keamanan</div>
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-            </div>
-          </div>
+          <div class="card-top"><div class="card-tag">Keamanan</div><div class="card-icon">OK</div></div>
           <h3>Reputasi &amp; Testimoni</h3>
           <p>Terpercaya dengan ribuan transaksi yang aman dan sukses, serta dengan ratusan penjualan akun, testi lengkap cek instagram kami</p>
         </article>
-
         <article class="card">
-          <div class="card-top">
-            <div class="card-tag">Identitas Owner</div>
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-          </div>
+          <div class="card-top"><div class="card-tag">Identitas Owner</div><div class="card-icon">ID</div></div>
           <h3>Sosok di Balik Layar</h3>
-          <p>Anak smp ganteng starboy, baik hati, tidak sombong>
+          <p>bocil smp yang baik ganteng, tidak sombong, dan otw jadi ceo</p>
         </article>
       </div>
     </section>
 
-    <!-- AREA ADMIN (AKSES HANYA VIA LINK RAHASIA) -->
     <section class="section-view" id="view-admin">
-      <div class="card-tag" style="margin-bottom: 4px;">Area Terbatas</div>
-      <h2 style="margin-bottom: 16px;">Panel Admin Upload &amp; Kelola Stok</h2>
+      <div class="card-tag" style="margin-bottom: 4px;">Area Terbatas (Firebase Auth)</div>
+      <h2 style="margin-bottom: 16px;">Panel Admin Upload &amp; Edit Stok</h2>
 
       <div class="admin-box" id="adminLockBox">
-        <div class="field">
-          <label for="pinInput">Masukkan PIN Admin</label>
-          <input type="password" id="pinInput" placeholder="Masukkan PIN Admin" />
-        </div>
-        <button type="button" class="btn btn-gold" id="unlockBtn">Masuk Panel Admin</button>
+        <p class="auth-meta">Login menggunakan akun Email &amp; Password admin yang terdaftar di Firebase Authentication.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="adminEmail">Email Admin</label>
+            <input type="email" id="adminEmail" placeholder="admin@hirako.store" required />
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password Admin</label>
+            <input type="password" id="adminPassword" placeholder="Masukkan password akun admin" required />
+          </div>
+          <button type="submit" class="btn btn-gold" id="loginBtn">Login Admin</button>
+        </form>
       </div>
 
       <div class="admin-box" id="adminFormBox" style="display: none;">
+        <p class="auth-meta" id="adminSessionText">Login sebagai admin</p>
         <form id="uploadForm">
           <div class="field">
             <label for="judulStok">Nama / Judul Akun</label>
-            <input type="text" id="judulStok" placeholder="Contoh: Akun Sultan Spek Mantap" required />
+            <input type="text" id="judulStok" placeholder="Contoh: MAX 2 SG MAMBA BUNNY" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="hargaStok">Harga Aktif</label>
+              <input type="text" id="hargaStok" placeholder="Contoh: Rp 100.000" required />
+            </div>
+            <div class="field">
+              <label for="hargaCoretStok">Harga Coret (Opsional)</label>
+              <input type="text" id="hargaCoretStok" placeholder="Contoh: Rp 150.000" />
+            </div>
           </div>
           <div class="field">
-            <label for="hargaStok">Harga</label>
-            <input type="text" id="hargaStok" placeholder="Contoh: Rp 150.000" required />
+            <label for="badgeStok">Badge Label (Opsional)</label>
+            <select id="badgeStok">
+              <option value="">Tanpa Badge</option>
+              <option value="NEGO">NEGO</option>
+              <option value="HOT">HOT</option>
+              <option value="ALL UNBIND">ALL UNBIND</option>
+              <option value="FAST RESPONSE">FAST RESPONSE</option>
+            </select>
           </div>
           <div class="field">
             <label for="ketStok">Keterangan Akun</label>
@@ -917,19 +451,43 @@
             </div>
             <div class="preview-strip" id="previewStrip"></div>
           </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="submit" class="btn btn-gold" id="submitStokBtn">Publikasikan Stok</button>
-            <button type="button" class="btn btn-ghost" id="lockBtn">Kunci Panel</button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="display: none;">Batal Edit</button>
+            <button type="button" class="btn btn-danger" id="logoutBtn">Logout &amp; Kunci</button>
           </div>
+          <div id="adminFeedback" style="margin-top: 10px; font-size: 0.85rem; color: var(--gold-light);"></div>
         </form>
 
-        <h3 style="margin-top: 26px; font-size: 1rem; color: var(--gold-light);">Kelola Status Stok (Tandai SOLD / Hapus)</h3>
+        <h3 style="margin-top: 26px; font-size: 1rem; color: var(--gold-light);">Kelola Stok (Edit / SOLD / Hapus)</h3>
         <div class="admin-list" id="adminManageList"></div>
       </div>
     </section>
   </main>
 
-  <!-- LIGHTBOX -->
+  <div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Detail Stok">
+    <div class="detail-card">
+      <div class="detail-head">
+        <div>
+          <div class="chip-row" id="detailChips" style="margin-bottom: 6px;"></div>
+          <h3 id="detailTitle" style="font-size: 1.25rem;"></h3>
+          <div class="harga-wrap" style="margin-top: 4px;">
+            <span class="harga-coret" id="detailCoret"></span>
+            <span class="harga" id="detailHarga"></span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" id="closeDetailBtn" aria-label="Tutup Detail">&times;</button>
+      </div>
+      <div class="detail-gallery" id="detailGallery"></div>
+      <div class="detail-ket" id="detailKet"></div>
+      <div class="detail-actions">
+        <a class="btn btn-gold" id="detailBuyBtn" href="#" target="_blank" rel="noopener noreferrer">Beli</a>
+        <button type="button" class="btn btn-ghost" id="detailCopyLinkBtn">Salin Link</button>
+        <button type="button" class="btn btn-ghost" id="detailCopyFormatBtn">Salin Format WA</button>
+      </div>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan Penuh Foto Stok">
     <div class="lightbox-top">
       <div>
@@ -941,13 +499,11 @@
         <button type="button" class="lightbox-close-big" id="closeLightboxBtn" aria-label="Tutup Foto">✕ Tutup</button>
       </div>
     </div>
-
     <div class="lightbox-stage" id="lightboxStage">
       <button type="button" class="slide-nav slide-prev" id="lightboxPrevBtn" aria-label="Foto Sebelumnya">&lsaquo;</button>
       <img id="lightboxImg" src="" alt="Foto Stok Ukuran Penuh" />
       <button type="button" class="slide-nav slide-next" id="lightboxNextBtn" aria-label="Foto Berikutnya">&rsaquo;</button>
     </div>
-
     <div class="lightbox-bottom">
       <div class="lightbox-hint">Geser kiri/kanan pada gambar untuk pindah foto &bull; Ketuk gambar untuk zoom</div>
       <div class="lightbox-thumbs" id="lightboxThumbs"></div>
@@ -956,20 +512,9 @@
 
   <footer>
     <div class="socials">
-      <a class="social-link" href="https://www.instagram.com/shinjihirako_store?avpt=MXIwbmI2ZjBwejEyMg==" target="_blank" rel="noopener noreferrer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
-        Instagram
-      </a>
-      <a class="social-link" href="https://wa.me/6283185446992" target="_blank" rel="noopener noreferrer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        WhatsApp
-      </a>
+      <a class="social-link" href="https://whatsapp.com/channel/0029Vb7IDQlDjiOUlVXpYs14" target="_blank" rel="noopener noreferrer">Saluran Stok WA</a>
+      <a class="social-link" href="https://www.instagram.com/shinjihirako_store?avpt=MXIwbmI2ZjBwejEyMg==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="social-link" href="https://wa.me/6283185446992" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
     <p>&copy; 2025–2026 Shinji Hirako Store. All rights reserved.</p>
   </footer>
@@ -977,9 +522,9 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const WA_NUMBER = "6283185446992";
-    const ADMIN_PIN = "578911";
     const ADMIN_SECRET_HASH = "#admin-sh578911";
 
     const firebaseConfig = {
@@ -995,62 +540,40 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
     const stokRef = ref(db, "stok_akun");
 
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("backdrop");
-    const openMenu = document.getElementById("openMenu");
-    const closeMenu = document.getElementById("closeMenu");
-    const navButtons = document.querySelectorAll("[data-nav]");
-    const views = {
-      stok: document.getElementById("view-stok"),
-      about: document.getElementById("view-about"),
-      admin: document.getElementById("view-admin")
-    };
+    const views = { stok: document.getElementById("view-stok"), about: document.getElementById("view-about"), admin: document.getElementById("view-admin") };
 
-    function setDrawer(open) {
-      drawer.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-    }
-
+    function setDrawer(open) { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); }
     function navigateTo(target, updateHash = true) {
       if (!views[target]) return;
       Object.values(views).forEach((el) => el.classList.remove("active"));
       views[target].classList.add("active");
-      document.querySelectorAll(".drawer-link, .tab-pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.nav === target);
-      });
+      document.querySelectorAll(".drawer-link, .tab-pill").forEach((btn) => btn.classList.toggle("active", btn.dataset.nav === target));
       const currentHash = window.location.hash || "";
-      if (updateHash && target !== "admin" && !currentHash.startsWith("#stok=")) {
-        history.replaceState(null, "", `#${target}`);
-      }
+      if (updateHash && target !== "admin" && !currentHash.startsWith("#stok=")) history.replaceState(null, "", `#${target}`);
       setDrawer(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     function checkRouteFromHash() {
       const hash = window.location.hash || "";
-      if (hash === ADMIN_SECRET_HASH) {
-        navigateTo("admin", false);
-      } else if (hash === "#about") {
-        navigateTo("about", false);
-      } else if (hash === "#stok") {
-        navigateTo("stok", false);
-      }
+      if (hash === ADMIN_SECRET_HASH) navigateTo("admin", false);
+      else if (hash === "#about") navigateTo("about", false);
+      else if (hash === "#stok") navigateTo("stok", false);
     }
 
-    openMenu.addEventListener("click", () => setDrawer(true));
-    closeMenu.addEventListener("click", () => setDrawer(false));
+    document.getElementById("openMenu").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeMenu").addEventListener("click", () => setDrawer(false));
     backdrop.addEventListener("click", () => setDrawer(false));
-    navButtons.forEach((btn) => btn.addEventListener("click", (e) => {
+    document.querySelectorAll("[data-nav]").forEach((btn) => btn.addEventListener("click", (e) => {
       e.preventDefault();
-      if ((window.location.hash || "").startsWith("#stok=")) {
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
+      if ((window.location.hash || "").startsWith("#stok=")) history.replaceState(null, "", window.location.pathname + window.location.search);
       navigateTo(btn.dataset.nav);
     }));
     document.getElementById("heroLihatStokBtn").addEventListener("click", () => navigateTo("stok"));
-
     checkRouteFromHash();
 
     function fileToCompressedDataUrl(file, totalCount = 1) {
@@ -1066,8 +589,7 @@
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.round(img.width * scale));
             canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
@@ -1082,59 +604,34 @@
     const addMorePhotosBtn = document.getElementById("addMorePhotosBtn");
     const photoCountMeta = document.getElementById("photoCountMeta");
     const previewStrip = document.getElementById("previewStrip");
-    let compressedPhotos = [];
-    let stockCache = [];
+    let compressedPhotos = [], stockCache = [], activeTier = "all", editingStockId = null;
 
     function updatePhotoPreviewUI() {
       previewStrip.innerHTML = "";
-      photoCountMeta.textContent = compressedPhotos.length
-        ? `${compressedPhotos.length} foto siap diupload`
-        : "0 foto dipilih";
-
+      photoCountMeta.textContent = compressedPhotos.length ? `${compressedPhotos.length} foto siap` : "0 foto dipilih";
       compressedPhotos.forEach((src, index) => {
         const wrap = document.createElement("div");
         wrap.className = "preview-item";
-
         const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Preview foto ${index + 1}`;
-        img.addEventListener("click", () => openLightbox(compressedPhotos, index, "Preview Foto Upload"));
-
+        img.src = src; img.alt = `Preview ${index + 1}`;
+        img.addEventListener("click", () => openLightbox(compressedPhotos, index, "Preview Foto"));
         const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "preview-remove";
-        delBtn.title = "Hapus foto ini";
-        delBtn.innerHTML = "&times;";
-        delBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          compressedPhotos.splice(index, 1);
-          updatePhotoPreviewUI();
-        });
-
-        wrap.appendChild(img);
-        wrap.appendChild(delBtn);
-        previewStrip.appendChild(wrap);
+        delBtn.type = "button"; delBtn.className = "preview-remove"; delBtn.innerHTML = "&times;";
+        delBtn.addEventListener("click", (e) => { e.stopPropagation(); compressedPhotos.splice(index, 1); updatePhotoPreviewUI(); });
+        wrap.appendChild(img); wrap.appendChild(delBtn); previewStrip.appendChild(wrap);
       });
     }
 
-    addMorePhotosBtn.addEventListener("click", () => {
-      fotoInput.value = "";
-      fotoInput.click();
-    });
-
+    addMorePhotosBtn.addEventListener("click", () => { fotoInput.value = ""; fotoInput.click(); });
     fotoInput.addEventListener("change", async () => {
       const files = Array.from(fotoInput.files || []);
       if (!files.length) return;
       const targetTotal = compressedPhotos.length + files.length;
-      for (const file of files) {
-        const dataUrl = await fileToCompressedDataUrl(file, targetTotal);
-        compressedPhotos.push(dataUrl);
-      }
+      for (const file of files) compressedPhotos.push(await fileToCompressedDataUrl(file, targetTotal));
       updatePhotoPreviewUI();
       fotoInput.value = "";
     });
 
-    /* Lightbox + Touch Swipe */
     const lightbox = document.getElementById("lightbox");
     const lightboxStage = document.getElementById("lightboxStage");
     const lightboxImg = document.getElementById("lightboxImg");
@@ -1142,339 +639,294 @@
     const lightboxCounter = document.getElementById("lightboxCounter");
     const lightboxThumbs = document.getElementById("lightboxThumbs");
     const zoomToggleBtn = document.getElementById("zoomToggleBtn");
-    let lbPhotos = [];
-    let lbIndex = 0;
-    let lbZoomed = false;
-    let touchStartX = 0;
-    let touchEndX = 0;
+    let lbPhotos = [], lbIndex = 0, lbZoomed = false, touchStartX = 0;
 
-    function applyLightboxZoom() {
-      lbZoomed = false;
-      zoomToggleBtn.textContent = "Zoom 1.5x";
-      lightboxImg.style.transform = "scale(1)";
-    }
-
+    function applyLightboxZoom() { lbZoomed = false; zoomToggleBtn.textContent = "Zoom 1.5x"; lightboxImg.style.transform = "scale(1)"; }
     function renderLightboxState() {
       if (!lbPhotos.length) return;
       lbIndex = ((lbIndex % lbPhotos.length) + lbPhotos.length) % lbPhotos.length;
       lightboxImg.src = lbPhotos[lbIndex];
       lightboxCounter.textContent = `${lbIndex + 1} / ${lbPhotos.length}`;
       applyLightboxZoom();
-
-      lightboxThumbs.innerHTML = lbPhotos.map((src, idx) => `
-        <img src="${src}" alt="Thumb ${idx + 1}" class="lightbox-thumb ${idx === lbIndex ? "active" : ""}" data-lb-idx="${idx}" />
-      `).join("");
-
-      const activeThumb = lightboxThumbs.querySelector(".active");
-      if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-
-      lightboxThumbs.querySelectorAll("[data-lb-idx]").forEach((thumb) => {
-        thumb.addEventListener("click", () => {
-          lbIndex = Number(thumb.dataset.lbIdx);
-          renderLightboxState();
-        });
-      });
+      lightboxThumbs.innerHTML = lbPhotos.map((src, idx) => `<img src="${src}" alt="Thumb ${idx + 1}" class="lightbox-thumb ${idx === lbIndex ? "active" : ""}" data-lb-idx="${idx}" />`).join("");
+      lightboxThumbs.querySelectorAll("[data-lb-idx]").forEach((thumb) => thumb.addEventListener("click", () => { lbIndex = Number(thumb.dataset.lbIdx); renderLightboxState(); }));
     }
-
     function openLightbox(photos, startIndex = 0, title = "Foto Stok") {
-      const validPhotos = Array.isArray(photos) ? photos.filter(Boolean) : [];
-      if (!validPhotos.length) return;
-      lbPhotos = validPhotos;
-      lbIndex = startIndex;
-      lightboxTitle.textContent = title;
-      renderLightboxState();
-      lightbox.classList.add("open");
+      const valid = Array.isArray(photos) ? photos.filter(Boolean) : [];
+      if (!valid.length) return;
+      lbPhotos = valid; lbIndex = startIndex; lightboxTitle.textContent = title;
+      renderLightboxState(); lightbox.classList.add("open");
     }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      applyLightboxZoom();
-    }
-
-    zoomToggleBtn.addEventListener("click", () => {
-      lbZoomed = !lbZoomed;
-      lightboxImg.style.transform = lbZoomed ? "scale(1.5)" : "scale(1)";
-      zoomToggleBtn.textContent = lbZoomed ? "Reset Zoom" : "Zoom 1.5x";
-    });
+    function closeLightbox() { lightbox.classList.remove("open"); applyLightboxZoom(); }
+    zoomToggleBtn.addEventListener("click", () => { lbZoomed = !lbZoomed; lightboxImg.style.transform = lbZoomed ? "scale(1.5)" : "scale(1)"; zoomToggleBtn.textContent = lbZoomed ? "Reset Zoom" : "Zoom 1.5x"; });
     lightboxImg.addEventListener("click", () => zoomToggleBtn.click());
     document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
     document.getElementById("lightboxPrevBtn").addEventListener("click", () => { lbIndex -= 1; renderLightboxState(); });
     document.getElementById("lightboxNextBtn").addEventListener("click", () => { lbIndex += 1; renderLightboxState(); });
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    /* Swipe kiri/kanan di Lightbox saat tidak sedang zoom */
-    lightboxStage.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
-    }, { passive: true });
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    lightboxStage.addEventListener("touchstart", (e) => { if (e.touches.length === 1) touchStartX = e.touches[0].clientX; }, { passive: true });
     lightboxStage.addEventListener("touchend", (e) => {
       if (lbZoomed || lbPhotos.length <= 1) return;
-      touchEndX = e.changedTouches[0].clientX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 45) {
-        lbIndex += diff > 0 ? 1 : -1;
-        renderLightboxState();
-      }
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 45) { lbIndex += diff > 0 ? 1 : -1; renderLightboxState(); }
     }, { passive: true });
 
-    /* Admin Unlock */
+    const detailModal = document.getElementById("detailModal");
+    let activeDetailItem = null;
+    function openDetailModal(item) {
+      if (!item || item.sold) return;
+      activeDetailItem = item;
+      const shareUrl = `${window.location.origin}${window.location.pathname}#stok=${encodeURIComponent(item.id)}`;
+      const waMsg = encodeURIComponent(`Halo Shinji Hirako, saya mau beli stok: ${item.judul} (${item.harga})`);
+      document.getElementById("detailTitle").textContent = item.judul || "";
+      document.getElementById("detailHarga").textContent = item.harga || "";
+      document.getElementById("detailCoret").textContent = item.hargaCoret || "";
+      document.getElementById("detailKet").textContent = item.keterangan || "";
+      document.getElementById("detailChips").innerHTML = `<span class="status-chip">Ready</span>${item.badge ? `<span class="badge-chip">${escapeHtml(item.badge)}</span>` : ""}`;
+      document.getElementById("detailBuyBtn").href = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
+      const imgs = Array.isArray(item.photos) ? item.photos : [];
+      const gallery = document.getElementById("detailGallery");
+      gallery.innerHTML = imgs.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}" data-idx="${i}" />`).join("");
+      gallery.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => openLightbox(imgs, Number(img.dataset.idx), item.judul)));
+      document.getElementById("detailCopyLinkBtn").dataset.url = shareUrl;
+      detailModal.classList.add("open");
+    }
+    document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return; }
+      const input = document.createElement("input"); input.value = text; document.body.appendChild(input); input.select();
+      document.execCommand("copy"); input.remove();
+    }
+    document.getElementById("detailCopyLinkBtn").addEventListener("click", async (e) => { await copyToClipboard(e.target.dataset.url || ""); e.target.textContent = "Tersalin!"; setTimeout(() => { e.target.textContent = "Salin Link"; }, 1500); });
+    document.getElementById("detailCopyFormatBtn").addEventListener("click", async (e) => {
+      if (!activeDetailItem) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}#stok=${encodeURIComponent(activeDetailItem.id)}`;
+      await copyToClipboard(`*${activeDetailItem.judul}*\nHarga: ${activeDetailItem.harga}\n${activeDetailItem.keterangan}\nLink: ${shareUrl}`);
+      e.target.textContent = "Format Tersalin!"; setTimeout(() => { e.target.textContent = "Salin Format WA"; }, 1500);
+    });
+
+    /* Firebase Auth Admin */
     const adminLockBox = document.getElementById("adminLockBox");
     const adminFormBox = document.getElementById("adminFormBox");
-    document.getElementById("unlockBtn").addEventListener("click", () => {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === ADMIN_PIN) {
+    const adminSessionText = document.getElementById("adminSessionText");
+    const uploadForm = document.getElementById("uploadForm");
+    const submitStokBtn = document.getElementById("submitStokBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const adminFeedback = document.getElementById("adminFeedback");
+
+    function resetAdminForm() {
+      editingStockId = null; uploadForm.reset(); compressedPhotos = []; updatePhotoPreviewUI();
+      submitStokBtn.textContent = "Publikasikan Stok"; cancelEditBtn.style.display = "none";
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
         adminLockBox.style.display = "none";
         adminFormBox.style.display = "block";
+        adminSessionText.textContent = `Login sebagai: ${user.email}`;
       } else {
-        alert("PIN salah.");
+        resetAdminForm();
+        adminFormBox.style.display = "none";
+        adminLockBox.style.display = "block";
       }
     });
-    document.getElementById("lockBtn").addEventListener("click", () => {
-      adminFormBox.style.display = "none";
-      adminLockBox.style.display = "block";
-      document.getElementById("pinInput").value = "";
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const loginBtn = document.getElementById("loginBtn");
+      loginBtn.disabled = true; loginBtn.textContent = "Memverifikasi...";
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPassword").value);
+      } catch (err) {
+        alert("Login gagal: " + err.message);
+      } finally {
+        loginBtn.disabled = false; loginBtn.textContent = "Login Admin";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
       history.replaceState(null, "", window.location.pathname + window.location.search);
       navigateTo("stok", false);
     });
 
-    /* Upload Stok Baru */
-    const uploadForm = document.getElementById("uploadForm");
-    const submitStokBtn = document.getElementById("submitStokBtn");
+    cancelEditBtn.addEventListener("click", resetAdminForm);
+
     uploadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!compressedPhotos.length) {
-        alert("Pilih minimal 1 foto stok.");
-        return;
-      }
+      if (!auth.currentUser) { alert("Silakan login admin dulu."); return; }
+      if (!compressedPhotos.length) { alert("Pilih minimal 1 foto stok."); return; }
       submitStokBtn.disabled = true;
-      submitStokBtn.textContent = `Mengupload (${compressedPhotos.length} foto)...`;
+      submitStokBtn.textContent = editingStockId ? "Menyimpan edit..." : `Mengupload (${compressedPhotos.length} foto)...`;
+
+      const payload = {
+        judul: document.getElementById("judulStok").value.trim(),
+        harga: document.getElementById("hargaStok").value.trim(),
+        hargaCoret: document.getElementById("hargaCoretStok").value.trim(),
+        badge: document.getElementById("badgeStok").value,
+        keterangan: document.getElementById("ketStok").value.trim(),
+        photos: compressedPhotos
+      };
+
       try {
-        await push(stokRef, {
-          judul: document.getElementById("judulStok").value.trim(),
-          harga: document.getElementById("hargaStok").value.trim(),
-          keterangan: document.getElementById("ketStok").value.trim(),
-          photos: compressedPhotos,
-          sold: false,
-          createdAt: Date.now()
-        });
-        uploadForm.reset();
-        compressedPhotos = [];
-        updatePhotoPreviewUI();
-        alert("Stok berhasil dipublikasikan!");
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-        navigateTo("stok");
+        if (editingStockId) {
+          await update(ref(db, `stok_akun/${editingStockId}`), payload);
+          adminFeedback.textContent = "Stok berhasil diupdate! Kamu tetap di Panel Admin.";
+          resetAdminForm();
+        } else {
+          await push(stokRef, { ...payload, sold: false, createdAt: Date.now() });
+          adminFeedback.textContent = "Stok berhasil dipublikasikan! Kamu tetap di Panel Admin.";
+          resetAdminForm();
+        }
       } catch (err) {
-        alert("Gagal upload: " + err.message);
+        alert("Gagal menyimpan (cek Rules Firebase Auth): " + err.message);
       } finally {
         submitStokBtn.disabled = false;
-        submitStokBtn.textContent = "Publikasikan Stok";
+        submitStokBtn.textContent = editingStockId ? "Simpan Edit Stok" : "Publikasikan Stok";
       }
     });
 
-    /* Render Stok */
+    function parseHargaNumber(hargaStr = "") { const d = String(hargaStr).replace(/[^\d]/g, ""); return d ? Number(d) : 0; }
+    function matchesPriceTier(item, tier) {
+      if (tier === "all") return true;
+      const val = parseHargaNumber(item.harga);
+      if (tier === "pelajar") return val > 0 && val < 100000;
+      if (tier === "normal") return val >= 100000 && val < 350000;
+      if (tier === "sultan") return val >= 350000;
+      return true;
+    }
+    document.querySelectorAll(".filter-btn").forEach((btn) => btn.addEventListener("click", () => {
+      activeTier = btn.dataset.tier;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderStockGrid();
+    }));
+
     const stokList = document.getElementById("stokList");
     const adminManageList = document.getElementById("adminManageList");
     const statusText = document.getElementById("statusText");
     const statusDot = document.getElementById("statusDot");
 
     function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    async function copyToClipboard(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
-      }
-      const input = document.createElement("input");
-      input.value = text;
-      input.setAttribute("readonly", "");
-      input.style.position = "absolute";
-      input.style.left = "-9999px";
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand("copy");
-      input.remove();
-    }
+    function renderStockGrid() {
+      const filtered = stockCache.filter((item) => matchesPriceTier(item, activeTier));
+      if (!filtered.length) { stokList.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">Tidak ada stok pada kategori harga ini.</p>`; return; }
 
-    function bindStockActions() {
-      document.querySelectorAll(".stok-card").forEach((card) => {
-        const track = card.querySelector(".media-track");
-        const slides = Array.from(card.querySelectorAll(".media-slide"));
-        const dots = Array.from(card.querySelectorAll(".slide-dot"));
-        const prevBtn = card.querySelector(".slide-prev");
-        const nextBtn = card.querySelector(".slide-next");
-        const stockIdx = Number(card.dataset.stockIdx);
-        const item = stockCache[stockIdx];
+      stokList.innerHTML = filtered.map((item) => {
+        const imgs = Array.isArray(item.photos) ? item.photos : [];
+        const isSold = Boolean(item.sold);
+        const shareUrl = `${window.location.origin}${window.location.pathname}#stok=${encodeURIComponent(item.id)}`;
+        const waMsg = encodeURIComponent(`Halo Shinji Hirako, saya mau beli stok: ${item.judul} (${item.harga})`);
+        const waUrl = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
+        const multi = imgs.length > 1;
+        return `
+          <article class="stok-card ${isSold ? "is-sold" : "ready-card"}" id="stok-${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}">
+            <div class="media-box">
+              <div class="media-track">${imgs.map((src, sIdx) => `<div class="media-slide"><img src="${src}" alt="${escapeHtml(item.judul)} ${sIdx + 1}" loading="lazy" /></div>`).join("")}</div>
+              ${isSold ? `<div class="sold-overlay"><div class="sold-ribbon">SOLD</div></div>` : ""}
+              ${multi && !isSold ? `<button type="button" class="slide-nav slide-prev">&lsaquo;</button><button type="button" class="slide-nav slide-next">&rsaquo;</button><div class="slide-dots">${imgs.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "active" : ""}"></button>`).join("")}</div>` : ""}
+              <span class="foto-count">${imgs.length} Foto</span>
+            </div>
+            <div class="stok-body">
+              <div class="chip-row"><span class="status-chip ${isSold ? "sold" : ""}">${isSold ? "Sold Out" : "Ready"}</span>${item.badge ? `<span class="badge-chip">${escapeHtml(item.badge)}</span>` : ""}</div>
+              <h3>${escapeHtml(item.judul)}</h3>
+              <div class="harga-wrap">${item.hargaCoret ? `<span class="harga-coret">${escapeHtml(item.hargaCoret)}</span>` : ""}<span class="harga">${escapeHtml(item.harga)}</span></div>
+              <p class="ket">${escapeHtml(item.keterangan)}</p>
+              <div class="card-actions">
+                ${isSold ? `<button type="button" class="btn btn-danger" disabled>Sold Out</button>` : `<a class="btn btn-gold" href="${waUrl}" target="_blank" rel="noopener noreferrer">Beli</a>`}
+                <button type="button" class="btn btn-ghost copy-link-btn" data-url="${escapeHtml(shareUrl)}">Salin Link</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
 
-        slides.forEach((slide, sIdx) => {
-          slide.addEventListener("click", () => {
-            if (item && Array.isArray(item.photos)) {
-              openLightbox(item.photos, sIdx, item.judul || "Foto Stok");
-            }
-          });
-        });
-
+      stokList.querySelectorAll(".stok-card").forEach((card) => {
+        const item = stockCache.find((x) => x.id === card.dataset.id);
+        if (!item || item.sold) return;
+        card.addEventListener("click", (e) => { if (!e.target.closest("a, button, .slide-nav, .slide-dot")) openDetailModal(item); });
+        const track = card.querySelector(".media-track"), slides = Array.from(card.querySelectorAll(".media-slide")), dots = Array.from(card.querySelectorAll(".slide-dot"));
+        const prev = card.querySelector(".slide-prev"), next = card.querySelector(".slide-next");
         if (track && slides.length > 1) {
-          let activeSlide = 0;
-          const goToSlide = (idx) => {
-            activeSlide = ((idx % slides.length) + slides.length) % slides.length;
-            track.scrollTo({ left: activeSlide * track.clientWidth, behavior: "smooth" });
-            dots.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
-          };
-
-          if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(activeSlide - 1); });
-          if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(activeSlide + 1); });
-          dots.forEach((dot, i) => dot.addEventListener("click", (e) => { e.stopPropagation(); goToSlide(i); }));
-
-          track.addEventListener("scroll", () => {
-            if (!track.clientWidth) return;
-            const idx = Math.round(track.scrollLeft / track.clientWidth);
-            if (idx !== activeSlide && idx >= 0 && idx < slides.length) {
-              activeSlide = idx;
-              dots.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
-            }
-          }, { passive: true });
+          let idx = 0;
+          const go = (n) => { idx = ((n % slides.length) + slides.length) % slides.length; track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" }); dots.forEach((d, i) => d.classList.toggle("active", i === idx)); };
+          if (prev) prev.addEventListener("click", (e) => { e.stopPropagation(); go(idx - 1); });
+          if (next) next.addEventListener("click", (e) => { e.stopPropagation(); go(idx + 1); });
         }
       });
 
-      document.querySelectorAll(".copy-link-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const url = btn.dataset.url;
-          try {
-            await copyToClipboard(url);
-            const prevLabel = btn.textContent;
-            btn.textContent = "Tersalin!";
-            setTimeout(() => { btn.textContent = prevLabel; }, 1600);
-          } catch {
-            alert("Gagal menyalin otomatis. Link: " + url);
-          }
-        });
-      });
+      stokList.querySelectorAll(".copy-link-btn").forEach((btn) => btn.addEventListener("click", async (e) => {
+        e.stopPropagation(); await copyToClipboard(btn.dataset.url); btn.textContent = "Tersalin!"; setTimeout(() => { btn.textContent = "Salin Link"; }, 1500);
+      }));
     }
 
     function scrollToHashStock() {
       const hash = window.location.hash || "";
       if (!hash.startsWith("#stok=")) return;
       const targetId = decodeURIComponent(hash.slice(6));
-      const el = document.getElementById(`stok-${targetId}`);
-      if (!el) return;
+      const item = stockCache.find((x) => x.id === targetId);
+      if (!item || item.sold) return;
       navigateTo("stok", false);
       setTimeout(() => {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.classList.add("highlighted");
-        setTimeout(() => el.classList.remove("highlighted"), 2400);
-      }, 120);
+        const el = document.getElementById(`stok-${targetId}`);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("highlighted");
+        setTimeout(() => el.classList.remove("highlighted"), 2200);
+        openDetailModal(item);
+      }, 150);
     }
 
-    window.addEventListener("hashchange", () => {
-      checkRouteFromHash();
-      scrollToHashStock();
-    });
+    window.addEventListener("hashchange", () => { checkRouteFromHash(); scrollToHashStock(); });
 
     onValue(stokRef, (snapshot) => {
-      statusDot.style.background = "#22c55e";
-      statusText.textContent = "Realtime Database Aktif";
-
+      statusDot.style.background = "#22c55e"; statusText.textContent = "Realtime Database Aktif";
       const raw = snapshot.val() || {};
-      const items = Object.entries(raw)
-        .map(([id, data]) => ({ id, ...data }))
-        // Urutkan: Stok READY selalu di atas, SOLD otomatis di paling bawah
-        .sort((a, b) => {
-          const soldA = a.sold ? 1 : 0;
-          const soldB = b.sold ? 1 : 0;
-          if (soldA !== soldB) return soldA - soldB;
-          return (b.createdAt || 0) - (a.createdAt || 0);
-        });
-      stockCache = items;
-
-      if (!items.length) {
-        stokList.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">Belum ada stok yang diupload.</p>`;
-      } else {
-        stokList.innerHTML = items.map((item, idx) => {
-          const imgs = Array.isArray(item.photos) && item.photos.length ? item.photos : [];
-          const isSold = Boolean(item.sold);
-          const pesanWa = encodeURIComponent(`Halo Shinji Hirako, saya mau beli stok: ${item.judul} (${item.harga})`);
-          const waUrl = `https://wa.me/${WA_NUMBER}?text=${pesanWa}`;
-          const shareUrl = `${window.location.origin}${window.location.pathname}#stok=${encodeURIComponent(item.id)}`;
-          const multi = imgs.length > 1;
-          return `
-            <article class="stok-card ${isSold ? "is-sold" : ""}" id="stok-${escapeHtml(item.id)}" data-stock-idx="${idx}">
-              <div class="media-box">
-                <div class="media-track">
-                  ${imgs.map((src, sIdx) => `
-                    <div class="media-slide" title="Ketuk untuk melihat foto penuh">
-                      <img src="${src}" alt="${escapeHtml(item.judul)} - Foto ${sIdx + 1}" loading="lazy" />
-                    </div>
-                  `).join("")}
-                </div>
-                ${isSold ? `<div class="sold-overlay"><div class="sold-ribbon">SOLD</div></div>` : ""}
-                ${multi ? `
-                  <button type="button" class="slide-nav slide-prev" aria-label="Foto sebelumnya">&lsaquo;</button>
-                  <button type="button" class="slide-nav slide-next" aria-label="Foto berikutnya">&rsaquo;</button>
-                  <div class="slide-dots">
-                    ${imgs.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1}"></button>`).join("")}
-                  </div>
-                ` : ""}
-                <span class="foto-count">${imgs.length} Foto</span>
-              </div>
-              <div class="stok-body">
-                <span class="status-chip ${isSold ? "sold" : ""}">${isSold ? "Sold Out" : "Ready"}</span>
-                <h3>${escapeHtml(item.judul)}</h3>
-                <div class="harga">${escapeHtml(item.harga)}</div>
-                <p class="ket">${escapeHtml(item.keterangan)}</p>
-                <div class="card-actions">
-                  ${isSold
-                    ? `<button type="button" class="btn btn-danger" disabled>Sudah Terjual</button>`
-                    : `<a class="btn btn-gold" href="${waUrl}" target="_blank" rel="noopener noreferrer">Beli WA</a>`
-                  }
-                  <button type="button" class="btn btn-ghost copy-link-btn" data-url="${escapeHtml(shareUrl)}">Salin Link</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join("");
-        bindStockActions();
-        scrollToHashStock();
-      }
-
-      adminManageList.innerHTML = items.length
-        ? items.map((item) => `
-            <div class="admin-item">
-              <div>
-                <strong>${escapeHtml(item.judul)}</strong>
-                <div style="font-size: 0.82rem; color: ${item.sold ? "#fca5a5" : "#fbbf24"};">
-                  ${escapeHtml(item.harga)} &bull; ${item.sold ? "SOLD" : "READY"}
-                </div>
-              </div>
-              <div class="admin-item-actions">
-                <button type="button" class="btn btn-sold-toggle sold-btn" data-id="${escapeHtml(item.id)}" data-sold="${item.sold ? "1" : "0"}">
-                  ${item.sold ? "Jadikan Ready" : "Tandai SOLD"}
-                </button>
-                <button type="button" class="btn btn-danger del-btn" data-id="${escapeHtml(item.id)}">Hapus</button>
-              </div>
-            </div>
-          `).join("")
-        : `<p style="color: var(--muted); font-size: 0.9rem;">Belum ada item tersimpan.</p>`;
-
-      document.querySelectorAll(".sold-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const isCurrentlySold = btn.dataset.sold === "1";
-          await update(ref(db, `stok_akun/${btn.dataset.id}`), { sold: !isCurrentlySold });
-        });
+      stockCache = Object.entries(raw).map(([id, data]) => ({ id, ...data })).sort((a, b) => {
+        const soldDiff = (a.sold ? 1 : 0) - (b.sold ? 1 : 0);
+        return soldDiff !== 0 ? soldDiff : (b.createdAt || 0) - (a.createdAt || 0);
       });
+      renderStockGrid(); scrollToHashStock();
 
-      document.querySelectorAll(".del-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await remove(ref(db, `stok_akun/${btn.dataset.id}`));
-        });
-      });
+      adminManageList.innerHTML = stockCache.length ? stockCache.map((item) => `
+        <div class="admin-item">
+          <div><strong>${escapeHtml(item.judul)}</strong><div style="font-size: 0.82rem; color: ${item.sold ? "#fca5a5" : "#fbbf24"};">${escapeHtml(item.harga)} &bull; ${item.sold ? "SOLD" : "READY"}</div></div>
+          <div class="admin-item-actions">
+            <button type="button" class="btn btn-ghost edit-btn" data-id="${escapeHtml(item.id)}">Edit</button>
+            <button type="button" class="btn btn-sold-toggle sold-btn" data-id="${escapeHtml(item.id)}" data-sold="${item.sold ? "1" : "0"}">${item.sold ? "Jadikan Ready" : "Tandai SOLD"}</button>
+            <button type="button" class="btn btn-danger del-btn" data-id="${escapeHtml(item.id)}">Hapus</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color: var(--muted); font-size: 0.9rem;">Belum ada item tersimpan.</p>`;
+
+      adminManageList.querySelectorAll(".edit-btn").forEach((btn) => btn.addEventListener("click", () => {
+        const item = stockCache.find((x) => x.id === btn.dataset.id);
+        if (!item) return;
+        editingStockId = item.id;
+        document.getElementById("judulStok").value = item.judul || "";
+        document.getElementById("hargaStok").value = item.harga || "";
+        document.getElementById("hargaCoretStok").value = item.hargaCoret || "";
+        document.getElementById("badgeStok").value = item.badge || "";
+        document.getElementById("ketStok").value = item.keterangan || "";
+        compressedPhotos = Array.isArray(item.photos) ? [...item.photos] : [];
+        updatePhotoPreviewUI(); submitStokBtn.textContent = "Simpan Edit Stok"; cancelEditBtn.style.display = "inline-flex";
+        adminFeedback.textContent = `Sedang mengedit: ${item.judul}`; uploadForm.scrollIntoView({ behavior: "smooth" });
+      }));
+
+      adminManageList.querySelectorAll(".sold-btn").forEach((btn) => btn.addEventListener("click", async () => {
+        try { await update(ref(db, `stok_akun/${btn.dataset.id}`), { sold: btn.dataset.sold !== "1" }); }
+        catch (err) { alert("Gagal ubah status: " + err.message); }
+      }));
+
+      adminManageList.querySelectorAll(".del-btn").forEach((btn) => btn.addEventListener("click", async () => {
+        try { await remove(ref(db, `stok_akun/${btn.dataset.id}`)); }
+        catch (err) { alert("Gagal hapus: " + err.message); }
+      }));
     }, (error) => {
-      statusDot.style.background = "#ef4444";
-      statusText.textContent = "Error koneksi database";
+      statusDot.style.background = "#ef4444"; statusText.textContent = "Error koneksi database";
       stokList.innerHTML = `<p style="color: #fca5a5; grid-column: 1 / -1;">Gagal memuat data: ${escapeHtml(error.message)}</p>`;
     });
   </script>
