@@ -353,9 +353,9 @@
 
       <div class="filter-bar" id="priceFilterBar" role="tablist" aria-label="Filter Harga">
         <button type="button" class="filter-btn active" data-tier="all">All</button>
-        <button type="button" class="filter-btn" data-tier="pelajar">Dana Pelajar (20k–400k)</button>
-        <button type="button" class="filter-btn" data-tier="normal">Normal (401k–999k)</button>
-        <button type="button" class="filter-btn" data-tier="sultan">Sultan (1jt+)</button>
+        <button type="button" class="filter-btn" data-tier="pelajar">Dana Pelajar (&lt; 100rb)</button>
+        <button type="button" class="filter-btn" data-tier="normal">Normal (100rb–349rb)</button>
+        <button type="button" class="filter-btn" data-tier="sultan">Sultan (350rb+)</button>
       </div>
 
       <div class="stok-grid" id="stokList">
@@ -788,24 +788,15 @@
       }
     });
 
-    function parseHargaNumber(hargaStr = "") {
-      const raw = String(hargaStr).toLowerCase().trim();
-      const digits = raw.replace(/[^\d]/g, "");
-      if (!digits) return 0;
-      const num = Number(digits);
-      if (/\bjt\b|juta/.test(raw) && num < 1000) return num * 1000000;
-      return num;
-    }
-
+    function parseHargaNumber(hargaStr = "") { const d = String(hargaStr).replace(/[^\d]/g, ""); return d ? Number(d) : 0; }
     function matchesPriceTier(item, tier) {
       if (tier === "all") return true;
       const val = parseHargaNumber(item.harga);
-      if (tier === "pelajar") return val >= 20000 && val <= 400000;
-      if (tier === "normal") return val >= 401000 && val <= 999000;
-      if (tier === "sultan") return val >= 1000000;
+      if (tier === "pelajar") return val > 0 && val < 100000;
+      if (tier === "normal") return val >= 100000 && val < 350000;
+      if (tier === "sultan") return val >= 350000;
       return true;
     }
-
     document.querySelectorAll(".filter-btn").forEach((btn) => btn.addEventListener("click", () => {
       activeTier = btn.dataset.tier;
       document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
