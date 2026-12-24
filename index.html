@@ -860,7 +860,7 @@
     onValue(ref(db, "stok_akun"), (snap) => {
       stock = Object.entries(snap.val() || {})
         .map(([id, data]) => ({ id, ...data }))
-        .sort((a, b) => Number(!!a.sold) - Number(!!b.sold) || (b.createdAt || 0) - (a.createdAt || 0));
+        .sort((a, b) => Number(!!a.sold) - Number(!!b.sold) || parsePrice(b.harga) - parsePrice(a.harga) || (b.createdAt || 0) - (a.createdAt || 0));
       renderGrid();
       renderManage();
       openFromHash();
