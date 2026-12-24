@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shinji Hirako Store — Katalog & Portofolio</title>
+  <title>Shinji Hirako Store — Stok Idaman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-2: #19191f;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f5f5f7;
+      --bg: #08080a;
+      --surface: #121215;
+      --surface-2: #1a1a1f;
+      --border: rgba(245, 158, 11, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #f8f8fa;
       --muted: #a1a1aa;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-dark: #b45309;
+      --gold-glow: rgba(245, 158, 11, 0.28);
       --red: #ef4444;
-      --red-glow: rgba(239, 68, 68, 0.25);
       --green: #22c55e;
-      --radius: 16px;
+      --radius: 14px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -26,41 +30,47 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: "Plus Jakarta Sans", sans-serif;
-      background: radial-gradient(circle at 80% -10%, rgba(220, 38, 38, 0.16), transparent 45%), var(--bg);
+      background:
+        radial-gradient(circle at 85% -10%, rgba(245, 158, 11, 0.16), transparent 42%),
+        radial-gradient(circle at 10% 30%, rgba(180, 83, 9, 0.08), transparent 38%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.5;
       overflow-x: hidden;
     }
 
     h1, h2, h3, .brand-name { font-family: "Space Grotesk", sans-serif; }
 
+    /* Banner Mode Desktop */
     .desktop-tip {
-      background: rgba(239, 68, 68, 0.1);
-      border-bottom: 1px solid rgba(239, 68, 68, 0.25);
-      color: #fca5a5;
-      font-size: 0.78rem;
-      font-weight: 500;
+      background: linear-gradient(90deg, rgba(180, 83, 9, 0.22), rgba(245, 158, 11, 0.18), rgba(180, 83, 9, 0.22));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 600;
       text-align: center;
-      padding: 7px 14px;
-      letter-spacing: 0.2px;
+      padding: 7px 12px;
+      letter-spacing: 0.3px;
     }
 
+    /* Header & Navigasi */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(16px);
+      background: rgba(8, 8, 10, 0.86);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
     .brand {
       display: flex;
@@ -73,34 +83,62 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #ef4444, #7f1d1d);
+      background: linear-gradient(135deg, #fbbf24, #b45309);
+      color: #09090b;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      box-shadow: 0 0 20px var(--red-glow);
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 0 18px var(--gold-glow);
     }
     .brand-name { font-weight: 700; letter-spacing: 0.4px; font-size: 1.05rem; }
+    .brand-name span { color: var(--gold-light); }
+
+    .header-tabs {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s var(--ease);
+    }
+    .tab-pill:hover { color: var(--text); }
+    .tab-pill.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
+    }
 
     .menu-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--gold-light);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+      transition: 0.25s var(--ease);
     }
-    .menu-btn:hover { border-color: rgba(239, 68, 68, 0.6); transform: scale(1.03); }
+    .menu-btn:hover { border-color: var(--gold); background: rgba(245, 158, 11, 0.12); }
     .lines { width: 18px; display: grid; gap: 4px; }
-    .lines span { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s var(--ease); }
+    .lines span { display: block; height: 2px; background: var(--gold-light); border-radius: 2px; }
 
+    /* Drawer Mobile */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
@@ -113,17 +151,17 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: min(320px, 85vw);
+      width: min(300px, 84vw);
       height: 100vh;
-      background: #101014;
-      border-left: 1px solid rgba(239, 68, 68, 0.25);
-      padding: 24px 20px;
+      background: #0e0e12;
+      border-left: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 22px 18px;
       transform: translateX(100%);
-      transition: transform 0.38s var(--ease);
+      transition: transform 0.36s var(--ease);
       z-index: 70;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .drawer.open { transform: translateX(0); }
     .drawer-head {
@@ -131,44 +169,46 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
       margin-bottom: 6px;
     }
     .close-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
     }
     .drawer-link {
-      padding: 13px 14px;
+      padding: 13px 16px;
       border-radius: 12px;
       background: var(--surface);
-      border: 1px solid transparent;
+      border: 1px solid var(--border-soft);
       color: var(--text);
-      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      text-align: left;
       cursor: pointer;
       transition: 0.25s var(--ease);
     }
     .drawer-link:hover, .drawer-link.active {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-light);
     }
     .status-pill {
       margin-top: auto;
       padding: 12px;
       border-radius: 12px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -176,91 +216,25 @@
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
-    main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 70px; }
-    .section-view { display: none; animation: fadeSlide 0.4s var(--ease); }
+    /* Main Content */
+    main { max-width: 1180px; margin: 0 auto; padding: 22px 12px 72px; }
+    .section-view { display: none; animation: fadeSlide 0.35s var(--ease); }
     .section-view.active { display: block; }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .hero-title { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; margin-bottom: 12px; }
-    .hero-title span { color: var(--red); }
-    .hero-sub { color: var(--muted); max-width: 660px; margin-bottom: 20px; }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(239, 68, 68, 0.4);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .card-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--red);
-      font-weight: 700;
-    }
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #f87171;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.16);
-    }
-    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-    .card p { color: #d4d4d8; font-size: 0.94rem; }
-
+    /* Stok Header */
     .stok-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+      padding: 0 2px;
     }
     .stok-title-wrap {
       display: flex;
@@ -271,40 +245,65 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #f87171;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(180, 83, 9, 0.2));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.22);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
     }
-    .stok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .stok-header h2 { font-size: clamp(1.25rem, 3.5vw, 1.7rem); line-height: 1.2; }
+
+    /* Stok Grid: HP = 2 kolom, Desktop = 3 kolom */
+    .stok-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
     .stok-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, #16161b 0%, #0f0f13 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
-    .stok-card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.45); }
+    .stok-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
     .stok-card.highlighted {
-      border-color: var(--red);
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35), 0 14px 32px rgba(239, 68, 68, 0.25);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 14px 32px rgba(245, 158, 11, 0.28);
     }
+    .stok-card.is-sold {
+      border-color: rgba(239, 68, 68, 0.35);
+      opacity: 0.88;
+    }
+
     .media-box {
       position: relative;
-      min-height: 230px;
-      max-height: 310px;
-      background: radial-gradient(circle at center, #1c1c24 0%, #09090b 100%);
+      height: 165px;
+      background: radial-gradient(circle at center, #201e1a 0%, #0a0a0c 100%);
       overflow: hidden;
     }
     .media-track {
       display: flex;
       width: 100%;
-      height: 250px;
+      height: 100%;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -320,7 +319,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: 4px;
       cursor: zoom-in;
     }
     .media-slide img {
@@ -329,75 +328,248 @@
       width: auto;
       height: auto;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 8px;
       user-select: none;
     }
+
+    /* Stempel SOLD Besar Merah Membentang */
+    .sold-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sold-ribbon {
+      width: 125%;
+      text-align: center;
+      background: rgba(220, 38, 38, 0.9);
+      border-top: 2px solid #fca5a5;
+      border-bottom: 2px solid #fca5a5;
+      color: #ffffff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      padding: 6px 0;
+      transform: rotate(-10deg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
     .slide-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(9, 9, 11, 0.78);
-      color: var(--text);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(9, 9, 11, 0.8);
+      color: var(--gold-light);
       display: grid;
       place-items: center;
       cursor: pointer;
-      z-index: 3;
+      z-index: 5;
+      font-size: 1.1rem;
+      line-height: 1;
       transition: 0.2s var(--ease);
     }
-    .slide-nav:hover { background: var(--red); border-color: var(--red); }
-    .slide-prev { left: 10px; }
-    .slide-next { right: 10px; }
+    .slide-nav:hover { background: var(--gold); color: #09090b; }
+    .slide-prev { left: 6px; }
+    .slide-next { right: 6px; }
     .slide-dots {
       position: absolute;
-      bottom: 10px;
-      left: 12px;
+      bottom: 6px;
+      left: 8px;
       display: flex;
-      gap: 6px;
-      z-index: 3;
+      gap: 4px;
+      z-index: 5;
     }
     .slide-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.35);
       border: none;
       padding: 0;
       cursor: pointer;
     }
-    .slide-dot.active { width: 18px; background: var(--red); }
+    .slide-dot.active { width: 14px; background: var(--gold-light); }
     .foto-count {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 3px 9px;
+      top: 6px;
+      right: 6px;
+      background: rgba(9, 9, 11, 0.84);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      z-index: 3;
+      font-size: 0.66rem;
+      font-weight: 600;
+      z-index: 5;
     }
-    .stok-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .harga { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; font-weight: 700; color: #f87171; }
-    .ket { color: var(--muted); font-size: 0.9rem; white-space: pre-line; flex: 1; }
-    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .card-actions .btn-red { flex: 1; min-width: 140px; }
 
+    .stok-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .status-chip {
+      align-self: flex-start;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .status-chip.sold {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .stok-body h3 {
+      font-size: 0.86rem;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .harga {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .ket {
+      color: var(--muted);
+      font-size: 0.74rem;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease), filter 0.2s, border-color 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #09090b;
+      box-shadow: 0 4px 16px var(--gold-glow);
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn-sold-toggle {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* About Section */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero-title { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin-bottom: 12px; }
+    .hero-title span { color: var(--gold-light); }
+    .hero-sub { color: var(--muted); max-width: 660px; margin-bottom: 20px; font-size: 0.95rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .hero-actions .btn { padding: 12px 18px; font-size: 0.9rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(245, 158, 11, 0.5); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: #d4d4d8; font-size: 0.92rem; }
+
+    /* Lightbox dengan Swipe & Tombol X Besar */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(5, 5, 7, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(5, 5, 7, 0.96);
+      backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 18px;
-      gap: 12px;
+      padding: 14px;
+      gap: 10px;
     }
     .lightbox.open { display: flex; }
     .lightbox-top {
@@ -406,10 +578,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .lightbox-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
-    .lightbox-controls { display: flex; align-items: center; gap: 8px; }
+    .lightbox-title { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); }
+    .lightbox-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lightbox-close-big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 2px solid #fca5a5;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+    }
     .lightbox-stage {
       position: relative;
       flex: 1;
@@ -422,26 +611,32 @@
       border-radius: 16px;
       border: 1px solid var(--border);
       background: #0b0b0e;
-      padding: 12px;
+      padding: 10px;
+      touch-action: pan-y pinch-zoom;
     }
     .lightbox-stage img {
       max-width: 100%;
-      max-height: 76vh;
+      max-height: 70vh;
       object-fit: contain;
       border-radius: 10px;
-      transition: transform 0.25s var(--ease);
+      transition: transform 0.22s var(--ease);
       transform-origin: center center;
       user-select: none;
+    }
+    .lightbox-stage .slide-nav {
+      width: 38px;
+      height: 38px;
+      font-size: 1.4rem;
     }
     .lightbox-bottom {
       width: 100%;
       max-width: 1040px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
+    .lightbox-hint { font-size: 0.74rem; color: var(--muted); text-align: center; }
     .lightbox-thumbs {
       display: flex;
       gap: 8px;
@@ -450,68 +645,41 @@
       padding-bottom: 4px;
     }
     .lightbox-thumb {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 8px;
       object-fit: cover;
       border: 2px solid transparent;
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .lightbox-thumb.active { border-color: var(--red); opacity: 1; }
+    .lightbox-thumb.active { border-color: var(--gold-light); opacity: 1; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s var(--ease), background 0.25s var(--ease), opacity 0.2s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; box-shadow: 0 6px 20px var(--red-glow); }
-    .btn-red:hover { filter: brightness(1.08); }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: rgba(239, 68, 68, 0.45); }
-    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-
+    /* Admin Panel */
     .admin-box {
-      max-width: 680px;
+      max-width: 720px;
       background: var(--surface);
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
     }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #e4e4e7; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: #fde68a; }
     .field input, .field textarea {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
       background: var(--bg);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--red); }
-    .upload-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .photo-meta { font-size: 0.82rem; color: #fca5a5; font-weight: 600; }
-    .preview-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; margin-top: 12px; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+    .upload-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .photo-meta { font-size: 0.8rem; color: var(--gold-light); font-weight: 600; }
+    .preview-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 10px; }
     .preview-item {
       position: relative;
       aspect-ratio: 1 / 1;
@@ -529,62 +697,88 @@
       height: 22px;
       border-radius: 999px;
       border: none;
-      background: rgba(239, 68, 68, 0.92);
+      background: #dc2626;
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
     }
-
-    .admin-list { margin-top: 28px; display: grid; gap: 12px; }
+    .admin-list { margin-top: 24px; display: grid; gap: 10px; }
     .admin-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 12px;
       border-radius: 12px;
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       flex-wrap: wrap;
     }
+    .admin-item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      background: #0b0b0e;
-      padding: 28px 20px;
+      background: #0a0a0d;
+      padding: 26px 16px;
       text-align: center;
     }
-    .socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+    .socials { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
     .social-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--gold-light);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       transition: 0.25s var(--ease);
     }
-    .social-link:hover { border-color: var(--red); transform: translateY(-2px); }
-    footer p { color: var(--muted); font-size: 0.82rem; }
+    .social-link:hover { border-color: var(--gold-light); background: rgba(245, 158, 11, 0.12); transform: translateY(-2px); }
+    footer p { color: var(--muted); font-size: 0.8rem; }
+
+    /* Desktop: 3 Kolom & Navigasi Bar */
+    @media (min-width: 768px) {
+      main { padding: 32px 24px 80px; }
+      .header-tabs { display: flex; }
+      .stok-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .media-box { height: 240px; }
+      .sold-ribbon { font-size: 1.9rem; padding: 8px 0; }
+      .stok-body { padding: 16px; gap: 8px; }
+      .stok-body h3 { font-size: 1.05rem; }
+      .harga { font-size: 1.2rem; }
+      .ket { font-size: 0.86rem; }
+      .card-actions { flex-direction: row; }
+      .card-actions .btn-gold { flex: 1; }
+      .btn { font-size: 0.86rem; padding: 10px 14px; }
+    }
   </style>
 </head>
 <body>
-  <div class="desktop-tip">gunakan mode desktop untuk pengalaman yang lebih baik</div>
+  <div class="desktop-tip">Gunakan mode desktop untuk pengalaman yang lebih baik</div>
 
   <header>
     <div class="nav-wrap">
-      <a href="#about" class="brand" data-nav="about">
+      <a href="#stok" class="brand" data-nav="stok">
         <div class="brand-mark">SH</div>
-        <span class="brand-name">Shinji Hirako</span>
+        <span class="brand-name">Shinji <span>Hirako</span></span>
       </a>
+
+      <nav class="header-tabs" aria-label="Navigasi Utama">
+        <button type="button" class="tab-pill active" data-nav="stok">Stok</button>
+        <button type="button" class="tab-pill" data-nav="about">About</button>
+      </nav>
+
       <button class="menu-btn" id="openMenu" aria-label="Buka Menu">
         <div class="lines"><span></span><span></span><span></span></div>
       </button>
@@ -594,11 +788,11 @@
   <div class="drawer-backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
-      <span class="brand-name">Menu Navigasi</span>
+      <span class="brand-name">Menu <span>Navigasi</span></span>
       <button class="close-btn" id="closeMenu" aria-label="Tutup Menu">&times;</button>
     </div>
-    <button class="drawer-link active" data-nav="about">About</button>
-    <button class="drawer-link" data-nav="stok">Stok</button>
+    <button class="drawer-link active" data-nav="stok">Stok</button>
+    <button class="drawer-link" data-nav="about">About</button>
     <div class="status-pill">
       <span class="dot" id="statusDot"></span>
       <span id="statusText">Menghubungkan ke Realtime DB...</span>
@@ -606,12 +800,39 @@
   </aside>
 
   <main>
-    <section class="section-view active" id="view-about">
-      <div class="hero-badge">Est. Desember 2025 &bull; Shinji Hirako Store</div>
+    <!-- MENU 1: STOK (TAMPIL PERTAMA) -->
+    <section class="section-view active" id="view-stok">
+      <div class="stok-header">
+        <div class="stok-title-wrap">
+          <div class="fire-badge-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="card-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+              Cek Stok Real-Time
+            </div>
+            <h2>Daftar Stok Tersedia</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="stok-grid" id="stokList">
+        <p style="color: var(--muted); grid-column: 1 / -1;">Memuat stok...</p>
+      </div>
+    </section>
+
+    <!-- MENU 2: ABOUT -->
+    <section class="section-view" id="view-about">
+      <div class="hero-badge">Since Desember 2025 &bull; Shinji Hirako Store</div>
       <h1 class="hero-title">Portofolio &amp; Katalog <span>Shinji Hirako</span></h1>
-      <p class="hero-sub">Katalog akun terkurasi dengan pembaruan stok real-time, transaksi cepat, dan alur pemesanan langsung.</p>
+      <p class="hero-sub">website stok akun dengan pembaruan stok real-time, transaksi cepat, dan alur pemesanan langsung.</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-red" id="heroLihatStokBtn">Lihat Stok</button>
+        <button type="button" class="btn btn-gold" id="heroLihatStokBtn">Lihat Stok</button>
         <a class="btn btn-ghost" href="https://wa.me/6283185446992" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
       </div>
 
@@ -655,45 +876,22 @@
             </div>
           </div>
           <h3>Sosok di Balik Layar</h3>
-          <p>Anak smp yang tinggal di manado sulawesi utara dengan mimpi menjadi ceo</p>
+          <p>Anak smp ganteng starboy, baik hati, tidak sombong>
         </article>
       </div>
     </section>
 
-    <section class="section-view" id="view-stok">
-      <div class="stok-header">
-        <div class="stok-title-wrap">
-          <div class="fire-badge-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="card-tag">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
-              </svg>
-              Cek Stok Real-Time
-            </div>
-            <h2>Daftar Stok Tersedia</h2>
-          </div>
-        </div>
-      </div>
-      <div class="stok-grid" id="stokList">
-        <p style="color: var(--muted);">Memuat stok...</p>
-      </div>
-    </section>
-
+    <!-- AREA ADMIN (AKSES HANYA VIA LINK RAHASIA) -->
     <section class="section-view" id="view-admin">
-      <div class="card-tag">Area Terbatas</div>
-      <h2 style="margin-bottom: 16px;">Panel Admin Upload Stok</h2>
+      <div class="card-tag" style="margin-bottom: 4px;">Area Terbatas</div>
+      <h2 style="margin-bottom: 16px;">Panel Admin Upload &amp; Kelola Stok</h2>
 
       <div class="admin-box" id="adminLockBox">
         <div class="field">
           <label for="pinInput">Masukkan PIN Admin</label>
           <input type="password" id="pinInput" placeholder="Masukkan PIN Admin" />
         </div>
-        <button type="button" class="btn btn-red" id="unlockBtn">Masuk Panel Admin</button>
+        <button type="button" class="btn btn-gold" id="unlockBtn">Masuk Panel Admin</button>
       </div>
 
       <div class="admin-box" id="adminFormBox" style="display: none;">
@@ -711,25 +909,27 @@
             <textarea id="ketStok" rows="4" placeholder="Tulis spesifikasi, login, bind, atau catatan akun..." required></textarea>
           </div>
           <div class="field">
-            <label for="fotoInput">Upload Foto Stok (Bebas 1 sampai 10+ Foto)</label>
+            <label for="fotoInput">Upload Foto Stok (Bebas 1 sampai 20+ Foto)</label>
             <input type="file" id="fotoInput" accept="image/*" multiple />
             <div class="upload-toolbar">
-              <span class="photo-meta" id="photoCountMeta">0 foto dipilih (bisa pilih banyak sekaligus atau tambah lagi)</span>
+              <span class="photo-meta" id="photoCountMeta">0 foto dipilih</span>
               <button type="button" class="btn btn-ghost" id="addMorePhotosBtn">+ Tambah Foto Lagi</button>
             </div>
             <div class="preview-strip" id="previewStrip"></div>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="submit" class="btn btn-red" id="submitStokBtn">Publikasikan Stok</button>
+            <button type="submit" class="btn btn-gold" id="submitStokBtn">Publikasikan Stok</button>
             <button type="button" class="btn btn-ghost" id="lockBtn">Kunci Panel</button>
           </div>
         </form>
 
+        <h3 style="margin-top: 26px; font-size: 1rem; color: var(--gold-light);">Kelola Status Stok (Tandai SOLD / Hapus)</h3>
         <div class="admin-list" id="adminManageList"></div>
       </div>
     </section>
   </main>
 
+  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan Penuh Foto Stok">
     <div class="lightbox-top">
       <div>
@@ -738,7 +938,7 @@
       </div>
       <div class="lightbox-controls">
         <button type="button" class="btn btn-ghost" id="zoomToggleBtn">Zoom 1.5x</button>
-        <button type="button" class="close-btn" id="closeLightboxBtn" aria-label="Tutup Foto">&times;</button>
+        <button type="button" class="lightbox-close-big" id="closeLightboxBtn" aria-label="Tutup Foto">✕ Tutup</button>
       </div>
     </div>
 
@@ -749,6 +949,7 @@
     </div>
 
     <div class="lightbox-bottom">
+      <div class="lightbox-hint">Geser kiri/kanan pada gambar untuk pindah foto &bull; Ketuk gambar untuk zoom</div>
       <div class="lightbox-thumbs" id="lightboxThumbs"></div>
     </div>
   </div>
@@ -775,7 +976,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const WA_NUMBER = "6283185446992";
     const ADMIN_PIN = "578911";
@@ -802,8 +1003,8 @@
     const closeMenu = document.getElementById("closeMenu");
     const navButtons = document.querySelectorAll("[data-nav]");
     const views = {
-      about: document.getElementById("view-about"),
       stok: document.getElementById("view-stok"),
+      about: document.getElementById("view-about"),
       admin: document.getElementById("view-admin")
     };
 
@@ -816,7 +1017,7 @@
       if (!views[target]) return;
       Object.values(views).forEach((el) => el.classList.remove("active"));
       views[target].classList.add("active");
-      document.querySelectorAll(".drawer-link").forEach((btn) => {
+      document.querySelectorAll(".drawer-link, .tab-pill").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.nav === target);
       });
       const currentHash = window.location.hash || "";
@@ -827,9 +1028,14 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function checkSecretAdminRoute() {
-      if ((window.location.hash || "") === ADMIN_SECRET_HASH) {
+    function checkRouteFromHash() {
+      const hash = window.location.hash || "";
+      if (hash === ADMIN_SECRET_HASH) {
         navigateTo("admin", false);
+      } else if (hash === "#about") {
+        navigateTo("about", false);
+      } else if (hash === "#stok") {
+        navigateTo("stok", false);
       }
     }
 
@@ -845,7 +1051,7 @@
     }));
     document.getElementById("heroLihatStokBtn").addEventListener("click", () => navigateTo("stok"));
 
-    checkSecretAdminRoute();
+    checkRouteFromHash();
 
     function fileToCompressedDataUrl(file, totalCount = 1) {
       return new Promise((resolve, reject) => {
@@ -883,7 +1089,7 @@
       previewStrip.innerHTML = "";
       photoCountMeta.textContent = compressedPhotos.length
         ? `${compressedPhotos.length} foto siap diupload`
-        : "0 foto dipilih (bisa pilih banyak sekaligus atau tambah lagi)";
+        : "0 foto dipilih";
 
       compressedPhotos.forEach((src, index) => {
         const wrap = document.createElement("div");
@@ -928,7 +1134,9 @@
       fotoInput.value = "";
     });
 
+    /* Lightbox + Touch Swipe */
     const lightbox = document.getElementById("lightbox");
+    const lightboxStage = document.getElementById("lightboxStage");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxTitle = document.getElementById("lightboxTitle");
     const lightboxCounter = document.getElementById("lightboxCounter");
@@ -937,6 +1145,8 @@
     let lbPhotos = [];
     let lbIndex = 0;
     let lbZoomed = false;
+    let touchStartX = 0;
+    let touchEndX = 0;
 
     function applyLightboxZoom() {
       lbZoomed = false;
@@ -948,12 +1158,15 @@
       if (!lbPhotos.length) return;
       lbIndex = ((lbIndex % lbPhotos.length) + lbPhotos.length) % lbPhotos.length;
       lightboxImg.src = lbPhotos[lbIndex];
-      lightboxCounter.textContent = `${lbIndex + 1} / ${lbPhotos.length} — Ketuk gambar atau tombol zoom untuk perbesar`;
+      lightboxCounter.textContent = `${lbIndex + 1} / ${lbPhotos.length}`;
       applyLightboxZoom();
 
       lightboxThumbs.innerHTML = lbPhotos.map((src, idx) => `
         <img src="${src}" alt="Thumb ${idx + 1}" class="lightbox-thumb ${idx === lbIndex ? "active" : ""}" data-lb-idx="${idx}" />
       `).join("");
+
+      const activeThumb = lightboxThumbs.querySelector(".active");
+      if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
       lightboxThumbs.querySelectorAll("[data-lb-idx]").forEach((thumb) => {
         thumb.addEventListener("click", () => {
@@ -991,6 +1204,21 @@
       if (e.target === lightbox) closeLightbox();
     });
 
+    /* Swipe kiri/kanan di Lightbox saat tidak sedang zoom */
+    lightboxStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    lightboxStage.addEventListener("touchend", (e) => {
+      if (lbZoomed || lbPhotos.length <= 1) return;
+      touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        lbIndex += diff > 0 ? 1 : -1;
+        renderLightboxState();
+      }
+    }, { passive: true });
+
+    /* Admin Unlock */
     const adminLockBox = document.getElementById("adminLockBox");
     const adminFormBox = document.getElementById("adminFormBox");
     document.getElementById("unlockBtn").addEventListener("click", () => {
@@ -1007,9 +1235,10 @@
       adminLockBox.style.display = "block";
       document.getElementById("pinInput").value = "";
       history.replaceState(null, "", window.location.pathname + window.location.search);
-      navigateTo("about", false);
+      navigateTo("stok", false);
     });
 
+    /* Upload Stok Baru */
     const uploadForm = document.getElementById("uploadForm");
     const submitStokBtn = document.getElementById("submitStokBtn");
     uploadForm.addEventListener("submit", async (e) => {
@@ -1026,6 +1255,7 @@
           harga: document.getElementById("hargaStok").value.trim(),
           keterangan: document.getElementById("ketStok").value.trim(),
           photos: compressedPhotos,
+          sold: false,
           createdAt: Date.now()
         });
         uploadForm.reset();
@@ -1042,13 +1272,14 @@
       }
     });
 
+    /* Render Stok */
     const stokList = document.getElementById("stokList");
     const adminManageList = document.getElementById("adminManageList");
     const statusText = document.getElementById("statusText");
     const statusDot = document.getElementById("statusDot");
 
     function escapeHtml(str = "") {
-      return str.replace(/[&<>"']/g, (m) => ({
+      return String(str).replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
@@ -1140,7 +1371,7 @@
     }
 
     window.addEventListener("hashchange", () => {
-      checkSecretAdminRoute();
+      checkRouteFromHash();
       scrollToHashStock();
     });
 
@@ -1151,28 +1382,36 @@
       const raw = snapshot.val() || {};
       const items = Object.entries(raw)
         .map(([id, data]) => ({ id, ...data }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        // Urutkan: Stok READY selalu di atas, SOLD otomatis di paling bawah
+        .sort((a, b) => {
+          const soldA = a.sold ? 1 : 0;
+          const soldB = b.sold ? 1 : 0;
+          if (soldA !== soldB) return soldA - soldB;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
       stockCache = items;
 
       if (!items.length) {
-        stokList.innerHTML = `<p style="color: var(--muted);">Belum ada stok yang diupload.</p>`;
+        stokList.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">Belum ada stok yang diupload.</p>`;
       } else {
         stokList.innerHTML = items.map((item, idx) => {
           const imgs = Array.isArray(item.photos) && item.photos.length ? item.photos : [];
+          const isSold = Boolean(item.sold);
           const pesanWa = encodeURIComponent(`Halo Shinji Hirako, saya mau beli stok: ${item.judul} (${item.harga})`);
           const waUrl = `https://wa.me/${WA_NUMBER}?text=${pesanWa}`;
           const shareUrl = `${window.location.origin}${window.location.pathname}#stok=${encodeURIComponent(item.id)}`;
           const multi = imgs.length > 1;
           return `
-            <article class="stok-card" id="stok-${escapeHtml(item.id)}" data-stock-idx="${idx}">
+            <article class="stok-card ${isSold ? "is-sold" : ""}" id="stok-${escapeHtml(item.id)}" data-stock-idx="${idx}">
               <div class="media-box">
                 <div class="media-track">
                   ${imgs.map((src, sIdx) => `
-                    <div class="media-slide" title="Klik untuk melihat foto penuh">
+                    <div class="media-slide" title="Ketuk untuk melihat foto penuh">
                       <img src="${src}" alt="${escapeHtml(item.judul)} - Foto ${sIdx + 1}" loading="lazy" />
                     </div>
                   `).join("")}
                 </div>
+                ${isSold ? `<div class="sold-overlay"><div class="sold-ribbon">SOLD</div></div>` : ""}
                 ${multi ? `
                   <button type="button" class="slide-nav slide-prev" aria-label="Foto sebelumnya">&lsaquo;</button>
                   <button type="button" class="slide-nav slide-next" aria-label="Foto berikutnya">&rsaquo;</button>
@@ -1180,14 +1419,18 @@
                     ${imgs.map((_, i) => `<button type="button" class="slide-dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1}"></button>`).join("")}
                   </div>
                 ` : ""}
-                <span class="foto-count">${imgs.length} Foto &bull; Klik Perbesar</span>
+                <span class="foto-count">${imgs.length} Foto</span>
               </div>
               <div class="stok-body">
+                <span class="status-chip ${isSold ? "sold" : ""}">${isSold ? "Sold Out" : "Ready"}</span>
                 <h3>${escapeHtml(item.judul)}</h3>
                 <div class="harga">${escapeHtml(item.harga)}</div>
                 <p class="ket">${escapeHtml(item.keterangan)}</p>
                 <div class="card-actions">
-                  <a class="btn btn-red" href="${waUrl}" target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
+                  ${isSold
+                    ? `<button type="button" class="btn btn-danger" disabled>Sudah Terjual</button>`
+                    : `<a class="btn btn-gold" href="${waUrl}" target="_blank" rel="noopener noreferrer">Beli WA</a>`
+                  }
                   <button type="button" class="btn btn-ghost copy-link-btn" data-url="${escapeHtml(shareUrl)}">Salin Link</button>
                 </div>
               </div>
@@ -1203,12 +1446,26 @@
             <div class="admin-item">
               <div>
                 <strong>${escapeHtml(item.judul)}</strong>
-                <div style="font-size: 0.85rem; color: #f87171;">${escapeHtml(item.harga)}</div>
+                <div style="font-size: 0.82rem; color: ${item.sold ? "#fca5a5" : "#fbbf24"};">
+                  ${escapeHtml(item.harga)} &bull; ${item.sold ? "SOLD" : "READY"}
+                </div>
               </div>
-              <button class="btn btn-danger del-btn" data-id="${escapeHtml(item.id)}">Hapus</button>
+              <div class="admin-item-actions">
+                <button type="button" class="btn btn-sold-toggle sold-btn" data-id="${escapeHtml(item.id)}" data-sold="${item.sold ? "1" : "0"}">
+                  ${item.sold ? "Jadikan Ready" : "Tandai SOLD"}
+                </button>
+                <button type="button" class="btn btn-danger del-btn" data-id="${escapeHtml(item.id)}">Hapus</button>
+              </div>
             </div>
           `).join("")
         : `<p style="color: var(--muted); font-size: 0.9rem;">Belum ada item tersimpan.</p>`;
+
+      document.querySelectorAll(".sold-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const isCurrentlySold = btn.dataset.sold === "1";
+          await update(ref(db, `stok_akun/${btn.dataset.id}`), { sold: !isCurrentlySold });
+        });
+      });
 
       document.querySelectorAll(".del-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -1218,7 +1475,7 @@
     }, (error) => {
       statusDot.style.background = "#ef4444";
       statusText.textContent = "Error koneksi database";
-      stokList.innerHTML = `<p style="color: #fca5a5;">Gagal memuat data: ${escapeHtml(error.message)}</p>`;
+      stokList.innerHTML = `<p style="color: #fca5a5; grid-column: 1 / -1;">Gagal memuat data: ${escapeHtml(error.message)}</p>`;
     });
   </script>
 </body>
