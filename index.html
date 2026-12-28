@@ -233,7 +233,7 @@
       <div class="info-grid">
         <article class="panel"><span class="tag">Profile</span><h3>Perjalanan Store</h3><p>Shinji Hirako store adalah store yang telah berdiri sejak desember tahun 2025, dengan nama store yang dulu dikenal Icaanz Store Atau Icaanz Market dan telah sampai dengan nama sekarang yaitu Shinji Hirako</p></article>
         <article class="panel"><span class="tag">Keamanan</span><h3>Reputasi &amp; Testimoni</h3><p>Terpercaya dengan ribuan transaksi yang aman dan sukses, serta dengan ratusan penjualan akun, testi lengkap cek instagram kami</p></article>
-        <article class="panel"><span class="tag">Identitas Owner</span><h3>Sosok di Balik Layar</h3><p>Anak smp yang tinggal di manado sulawesi utara dengan mimpi menjadi ceo</p></article>
+        <article class="panel"><span class="tag">Identitas Owner</span><h3>Sosok di Balik Layar</h3><p>Bocil yang mau jadi CEO</p></article>
       </div>
     </section>
 
@@ -868,5 +868,131 @@
       $("stokList").innerHTML = `<p class="empty">Gagal memuat data: ${esc(err.message)}</p>`;
     });
   </script>
+<style>
+  main { padding-bottom: 110px; }
+  footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  header { background: rgba(11,11,15,.82); backdrop-filter: blur(16px); }
+
+  /* Teks berjalan */
+  .ticker { overflow: hidden; background: linear-gradient(90deg,#8f0b22,#e0264a,#8f0b22); color: #fff; font-size: .8rem; font-weight: 800; white-space: nowrap; padding: 7px 0; }
+  .ticker div { display: inline-flex; animation: jalan 22s linear infinite !important; }
+  .ticker span::after { content: "✦"; margin: 0 14px; color: #ffd7dd; }
+  @keyframes jalan { to { transform: translateX(-50%); } }
+
+  /* Menu bawah */
+  .tabs { position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 480px; margin: 0 auto; border-radius: 24px; padding: 6px; background: rgba(22,22,29,.86); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+  .tabs .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border-radius: 18px; font-size: .74rem; transition: .25s; }
+  .tabs .tab.active { background: linear-gradient(135deg,#f0435b,#9f0f27); box-shadow: 0 6px 18px rgba(216,31,60,.4); }
+  .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Kartu & banner */
+  .banner { box-shadow: 0 18px 45px rgba(216,31,60,.14); }
+  .card { background: linear-gradient(165deg,#1c1c25,#121218); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+  .card.ready:active { transform: scale(.98); }
+
+  /* Halaman Link */
+  .links { max-width: 560px; margin: 0 auto; display: grid; gap: 12px; }
+  .links h2 { margin: 8px 0 2px; }
+  .links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px; border-radius: 18px; background: linear-gradient(135deg,#1f1a22,#14141a); border: 1px solid rgba(255,255,255,.09); color: #fff; text-decoration: none; font-weight: 800; transition: .2s; }
+  .links a:active { transform: scale(.98); border-color: var(--accent); }
+  .links small { display: block; font-weight: 400; color: var(--muted); }
+  .links i { font-style: normal; color: var(--accent-text); font-size: 1.5rem; }
+
+  /* Detail layar penuh */
+  #detailModal { padding: 0; align-items: stretch; background: var(--bg); }
+  #detailModal .sheet { max-width: none; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; background: var(--bg); padding: 0 max(14px, calc((100% - 620px) / 2)) 40px; }
+  #closeDetail { position: sticky; top: 0; z-index: 5; width: 100%; height: auto; border-radius: 0; background: var(--bg); text-align: left; font-size: .95rem; font-weight: 800; padding: 16px 2px; }
+  .utama { position: relative; aspect-ratio: 4/5; max-height: 68vh; width: 100%; background: #08080b; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .utama img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+  .utama button { position: absolute; right: 12px; bottom: 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; font-weight: 800; padding: 10px 16px; cursor: pointer; }
+  #detailGallery { margin: 10px 0 16px; }
+  #detailGallery img { width: 72px; height: 72px; border: 2px solid transparent; opacity: .55; cursor: pointer; transition: .2s; }
+  #detailGallery img.pilih { border-color: var(--accent); opacity: 1; }
+  #detailModal .sheet-head { display: block; }
+  #detailTitle { font-size: 1.3rem; margin: 8px 0 2px; }
+  #detailNow { font-size: 1.4rem; }
+  #detailBuy { flex-basis: 100%; padding: 14px; }
+  #detailModal .row .btn:not(#detailBuy) { flex: 1; }
+</style>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const WA = "https://wa.me/shinjihirako_store";
+
+  /* Teks berjalan */
+  const kata = ["Shinji Hirako", "Transaksi Cepat", "Aman", "Terpercaya sejak 2025"].map((t) => `<span>${t}</span>`).join("");
+  document.querySelector("header").insertAdjacentHTML("beforeend", `<div class="ticker"><div>${kata.repeat(6)}</div></div>`);
+
+  /* Menu bawah: Stock, Link, About */
+  const nav = document.querySelector(".tabs");
+  const [stok, about] = nav.querySelectorAll(".tab");
+  const link = document.createElement("button");
+  link.type = "button";
+  link.className = "tab";
+  link.dataset.nav = "link";
+  about.before(link);
+  const ikon = (d, teks) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${teks}`;
+  stok.innerHTML = ikon("M7 7h10a5 5 0 0 1 5 5l-1 5c-.5 2-2.5 2-4 0l-1-1H8l-1 1c-1.500 2-3.500 2-4 0l-1-5a5 5 0 0 1 5-5zM7 11v3M5.500 12.500h3M16 12h.01M18 14h.01", "Stock");
+  link.innerHTML = ikon("M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1", "Link");
+  about.innerHTML = ikon("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6", "About");
+  document.body.appendChild(nav);
+
+  /* Halaman Link */
+  const daftar = [
+    ["Saluran Stock", "Update stok terbaru", "https://whatsapp.com/channel/0029Vb7IDQlDjiOUlVXpYs14"],
+    ["Saluran Testi", "Bukti transaksi pembeli", "https://whatsapp.com/channel/0029VbD0uEEH5JLttJlmK60e"],
+    ["WhatsApp Asli", "wa.me/shinjihirako_store", WA],
+    ["Web Resmi", "shinji-store.vercel.app", "https://shinji-store.vercel.app/"]
+  ];
+  document.querySelector("main").insertAdjacentHTML("beforeend", `<section class="view" id="view-link"><div class="links"><h2>Link Resmi</h2>${daftar.map(([j, k, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer"><span>${j}<small>${k}</small></span><i>›</i></a>`).join("")}</div></section>`);
+  document.querySelectorAll('a[href="https://wa.me/6283185446992"]').forEach((a) => { a.href = WA; });
+
+  /* Detail penuh + perbesar foto */
+  const modal = $("detailModal"), sheet = modal.querySelector(".sheet"), galeri = $("detailGallery");
+  const kembali = $("closeDetail");
+  kembali.textContent = "← Kembali ke Stock";
+  const utama = document.createElement("div");
+  utama.className = "utama";
+  utama.innerHTML = `<img alt="Foto akun"><button type="button">⛶ Perbesar foto</button>`;
+  modal.querySelector(".tap-hint").remove();
+  sheet.prepend(kembali, utama, galeri, modal.querySelector(".sheet-head"));
+
+  let pilih = 0, buka = false;
+  const tampil = (i) => {
+    const foto = galeri.querySelectorAll("img");
+    pilih = i;
+    utama.hidden = !foto.length;
+    if (foto[i]) utama.firstChild.src = foto[i].src;
+    foto.forEach((f, n) => f.classList.toggle("pilih", n === i));
+  };
+  new MutationObserver(() => { tampil(0); sheet.scrollTop = 0; }).observe(galeri, { childList: true });
+  galeri.addEventListener("click", (e) => {
+    if (buka || e.target.dataset.i === undefined) return;
+    e.stopPropagation();
+    tampil(Number(e.target.dataset.i));
+  }, true);
+  utama.addEventListener("click", () => {
+    buka = true;
+    galeri.querySelectorAll("img")[pilih]?.click();
+    buka = false;
+  });
+
+  /* Tombol back HP menutup foto/detail dulu, bukan keluar web */
+  const tumpuk = [];
+  let lewati = 0;
+  [modal, $("lightbox")].forEach((el) => new MutationObserver(() => {
+    const terbuka = el.classList.contains("open"), i = tumpuk.indexOf(el);
+    if (terbuka && i < 0) { tumpuk.push(el); history.pushState({ lapis: 1 }, ""); }
+    else if (!terbuka && i >= 0) { tumpuk.splice(i, 1); lewati++; history.back(); }
+  }).observe(el, { attributes: true, attributeFilter: ["class"] }));
+  addEventListener("popstate", () => {
+    if (lewati) { lewati--; return; }
+    tumpuk.pop()?.classList.remove("open");
+  });
+
+  /* Buka tab Link kalau alamatnya #link */
+  addEventListener("DOMContentLoaded", () => { if (location.hash === "#link") link.click(); });
+})();
+</script>
 </body>
 </html>
