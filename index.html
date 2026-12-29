@@ -994,5 +994,193 @@
   addEventListener("DOMContentLoaded", () => { if (location.hash === "#link") link.click(); });
 })();
 </script>
+<style>
+.view.active{animation:masuk .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes masuk{from{opacity:0;transform:translateY(14px)}}
+.modal.open .sheet{animation:masuk .32s cubic-bezier(.2,.8,.2,1)}
+.btn,.card,.faq details{transition:.25s}
+.kotak{max-width:640px;margin:0 auto;display:grid;gap:12px}
+.awas{background:rgba(216,31,60,.16);border:1px solid var(--accent);border-radius:18px;padding:14px;font-size:.85rem;display:grid;gap:10px}
+.geser{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:#08080b}
+.geser img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start}
+.zoom{position:fixed;inset:0;z-index:120;background:#000e;display:grid;place-items:center;animation:masuk .25s}
+.zoom img{max-width:100%;max-height:100vh}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
+.faq details[open]{border-color:var(--accent)}
+.faq summary{font-weight:800;cursor:pointer}
+.faq details p{margin-top:8px;color:#d4d4d8;font-size:.9rem;animation:masuk .3s}
+.menu3{display:flex;gap:6px}.menu3 button{flex:1}
+.angka{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.angka div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.75rem;color:var(--muted)}
+.angka b{display:block;font-size:1.05rem;color:var(--text)}
+</style>
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, set, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const db = getDatabase(getApp()), auth = getAuth(getApp());
+const $ = (id) => document.getElementById(id);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (m) => `&#${m.charCodeAt(0)};`);
+const REKBER = "6283185446992";
+const wa = (no, teks) => `https://wa.me/${String(no).replace(/\D/g, "")}?text=${encodeURIComponent(teks)}`;
+const kode = (id) => "SH-" + id.replace(/[^a-z0-9]/gi, "").slice(-5).toUpperCase();
+const rp = (n) => (n < 0 ? "-" : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
+const angka = (t = "") => {
+  const m = String(t).toLowerCase().replace(/rp\.?|\s/g, "").match(/^(\d+(?:[.,]\d+)*)(juta|jt|ribu|rb|k)?/);
+  if (!m) return 0;
+  const n = /^\d{1,3}([.,]\d{3})+$/.test(m[1]) ? Number(m[1].replace(/[.,]/g, "")) : parseFloat(m[1].replace(",", "."));
+  return Math.round(n * (!m[2] ? 1 : m[2][0] === "j" ? 1e6 : 1e3));
+};
+const gagal = (e) => alert("Gagal: " + e.message);
+let stok = {}, uang = {}, antri = {}, tayang = {}, lepas = [];
+
+/* Kode akun */
+const tandai = () => {
+  document.querySelectorAll("#stokList .card").forEach((c) => {
+    if (c.querySelector(".kode")) return;
+    const k = kode(c.dataset.id);
+    c.querySelector(".chips").insertAdjacentHTML("afterbegin", `<span class="chip kode">${k}</span>`);
+    const beli = c.querySelector("a.gold");
+    if (beli) beli.href += encodeURIComponent(` [Kode ${k}]`);
+  });
+};
+new MutationObserver(tandai).observe($("stokList"), { childList: true });
+tandai();
+new MutationObserver(() => {
+  if (!$("detailModal").classList.contains("open")) return;
+  const id = Object.keys(stok).find((i) => stok[i].judul === $("detailTitle").textContent && stok[i].harga === $("detailNow").textContent);
+  if (!id) return;
+  $("detailChips").insertAdjacentHTML("afterbegin", `<span class="chip">${kode(id)}</span>`);
+  $("detailBuy").href += encodeURIComponent(` [Kode ${kode(id)}]`);
+}).observe($("detailModal"), { attributes: true, attributeFilter: ["class"] });
+
+/* Japost */
+const nav = document.querySelector(".tabs");
+const tab = document.createElement("button");
+tab.type = "button"; tab.className = "tab"; tab.dataset.nav = "japost";
+tab.innerHTML = `<svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M12 15v3"/></svg>Japost`;
+nav.querySelector('[data-nav="link"]').before(tab);
+const field = (id, label, extra = "") => `<div class="field"><label>${label}</label><input id="${id}" required ${extra}></div>`;
+document.querySelector("main").insertAdjacentHTML("beforeend", `<section class="view" id="view-japost"><div class="kotak">
+<div class="awas"><span>⚠️ <b>WAJIB pakai Rekber Shinji Hirako.</b> Jangan transfer langsung ke penjual. Cek nomor rekber hanya dari tombol ini.</span><a class="btn gold" target="_blank" rel="noopener" href="${wa(REKBER, "Halo, saya mau pakai Rekber Shinji Hirako")}">Chat Nomor Rekber</a></div>
+<button type="button" class="btn" id="jpBuka">+ Posting Akun Kamu</button>
+<form class="panel" id="jpForm" hidden>${field("jpNama", "Nama penjual", 'maxlength="40"')}${field("jpWa", "Nomor WA (akan tampil publik)", 'inputmode="tel" maxlength="18"')}${field("jpJudul", "Judul akun", 'maxlength="80"')}${field("jpHarga", "Harga", 'maxlength="20"')}
+<div class="field"><label>Keterangan (jangan tulis password)</label><textarea id="jpKet" rows="4" maxlength="800" required></textarea></div>${field("jpFoto", "Foto (maksimal 4)", 'type="file" accept="image/*" multiple')}
+<button class="btn gold" id="jpKirim">Kirim untuk disetujui</button></form>
+<div class="kotak" id="jpList"></div></div></section>`);
+const buka = () => {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-japost"));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
+  history.replaceState(null, "", "#japost"); scrollTo(0, 0);
+};
+tab.onclick = buka;
+if (location.hash === "#japost") buka();
+$("jpBuka").onclick = () => { $("jpForm").hidden = !$("jpForm").hidden; };
+const kecil = async (f) => {
+  const b = await createImageBitmap(f), s = Math.min(1, 800 / Math.max(b.width, b.height)), c = document.createElement("canvas");
+  c.width = b.width * s; c.height = b.height * s;
+  c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.65);
+};
+$("jpForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const files = [...$("jpFoto").files];
+  const no = $("jpWa").value.replace(/\D/g, "").replace(/^0/, "62");
+  if (files.length > 4) return alert("Maksimal 4 foto.");
+  if (no.length < 10 || no.length > 15) return alert("Nomor WA belum benar.");
+  $("jpKirim").disabled = true;
+  try {
+    const v = (id) => $(id).value.trim();
+    await set(push(ref(db, "japost_antri")), { nama: v("jpNama"), wa: no, judul: v("jpJudul"), harga: v("jpHarga"), ket: v("jpKet"), photos: await Promise.all(files.map(kecil)), waktu: Date.now() });
+    e.target.reset(); e.target.hidden = true;
+    alert("Terkirim! Menunggu persetujuan admin.");
+  } catch (err) { gagal(err); }
+  $("jpKirim").disabled = false;
+};
+const kartu = (id, d, admin) => `<article class="card" data-id="${esc(id)}"><div class="geser">${(d.photos || []).map((p) => `<img src="${esc(p)}" loading="lazy" alt="Foto akun">`).join("")}</div><div class="body"><h3>${esc(d.judul)}</h3><span class="now">${esc(d.harga)}</span><p class="hint">Penjual: ${esc(d.nama)}${admin ? " • " + esc(d.wa) : ""}</p><p style="white-space:pre-line;font-size:.82rem">${esc(d.ket)}</p><div class="row">${admin
+  ? `${admin === "antri" ? '<button type="button" class="btn gold" data-jp="ok">Setujui</button>' : ""}<button type="button" class="btn danger" data-jp="${admin === "antri" ? "tolak" : "hapus"}">${admin === "antri" ? "Tolak" : "Hapus"}</button>`
+  : `<a class="btn gold" target="_blank" rel="noopener" href="${wa(REKBER, `Halo, saya mau beli Japost "${d.judul}" (${d.harga}) dari ${d.nama} pakai Rekber`)}">Beli via Rekber</a><a class="btn" target="_blank" rel="noopener" href="${wa(d.wa, `Halo, akun "${d.judul}" masih ada? Transaksi lewat Rekber Shinji Hirako ya.`)}">Chat Penjual</a>`}</div></div></article>`;
+document.addEventListener("click", (e) => {
+  if (e.target.matches(".geser img")) {
+    const z = document.createElement("div");
+    z.className = "zoom"; z.innerHTML = `<img src="${esc(e.target.src)}" alt="Foto">`; z.onclick = () => z.remove();
+    document.body.appendChild(z);
+  }
+});
+
+/* FAQ */
+const about = nav.querySelector('[data-nav="about"]');
+about.lastChild.textContent = "FAQ";
+const faq = [
+  ["Siapa itu Ican?", "Ican adalah owner Shinji Hirako Store, bocil yang mau jadi CEO."],
+  ["Sejak kapan store ini ada?", "Sejak Desember 2025. Dulu namanya Icaanz Store / Icaanz Market."],
+  ["Apakah aman?", "Selalu transaksi lewat nomor resmi dan Rekber Shinji Hirako. Bukti transaksi bisa dicek di saluran testi dan Instagram."],
+  ["Cara beli akun?", "Pilih akun di menu Stock, tekan Beli, lalu kirim chat WhatsApp yang sudah terisi beserta kode akun."],
+  ["Apa itu Japost?", "Jasa posting. Penjual mengirim akunnya, admin memeriksa, lalu tampil kalau disetujui."],
+  ["Kenapa wajib rekber?", "Supaya uang tidak langsung ke penjual sebelum akun diterima pembeli."],
+  ["Ada garansi?", "Tanyakan dulu ke admin sebelum membayar, karena tiap akun bisa berbeda."]
+];
+$("view-about").innerHTML = `<div class="kotak faq"><h2>FAQ</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`;
+const web = document.querySelector('#view-link a[href="https://shinji-store.vercel.app/"]');
+if (web) { web.href = "https://shinji-store.my.id/"; web.querySelector("small").textContent = "shinji-store.my.id"; }
+
+/* Admin: 3 menu */
+const area = $("adminArea"), bagi = [0, 1, 2].map(() => Object.assign(document.createElement("div"), { className: "admin" }));
+bagi[0].append(...area.children);
+const menu = document.createElement("div");
+menu.className = "menu3";
+menu.innerHTML = ["Atur Stok", "Japost", "Statistik"].map((t, i) => `<button type="button" class="btn" data-i="${i}">${t}</button>`).join("");
+area.append(menu, ...bagi);
+const pilih = (n) => { bagi.forEach((b, i) => (b.hidden = i !== n)); [...menu.children].forEach((b, i) => b.classList.toggle("gold", i === n)); };
+menu.onclick = (e) => e.target.dataset.i && pilih(Number(e.target.dataset.i));
+pilih(0);
+
+const isi = (id) => {
+  const s = stok[id], k = uang[id] || {};
+  if (!s) return;
+  const jual = prompt(`${s.judul}\nTerjual berapa? (kosongkan kalau belum laku)`, k.jual || (s.sold ? "" : s.harga));
+  if (jual === null) return;
+  const beli = prompt("Harga beli (modal) berapa?", k.beli || "");
+  if (beli === null) return;
+  set(ref(db, `keuangan/${id}`), { judul: s.judul, jual: angka(jual), beli: angka(beli) }).catch(gagal);
+};
+$("manageList").addEventListener("click", (e) => {
+  if (e.target.dataset.act !== "sold") return;
+  const id = e.target.closest(".item").dataset.id;
+  if (stok[id] && !stok[id].sold) isi(id);
+}, true);
+
+const gambar = () => {
+  const semua = Object.entries(stok), ready = semua.filter(([, s]) => !s.sold);
+  const laku = Object.entries(uang).filter(([id, k]) => k.jual > 0 && (!stok[id] || stok[id].sold)).map(([, k]) => k);
+  const jum = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
+  const omzet = jum(laku, (k) => k.jual), modal = jum(laku, (k) => k.beli);
+  const data = [["Total stok", semua.length], ["Ready", ready.length], ["Sold", semua.length - ready.length], ["Nilai stok ready", rp(jum(ready, ([, s]) => angka(s.harga)))], ["Modal stok ready", rp(jum(ready, ([id]) => uang[id]?.beli))], ["Omzet terjual", rp(omzet)], ["Modal terjual", rp(modal)], ["Keuntungan", rp(omzet - modal)], ["Japost menunggu", Object.keys(antri).length], ["Japost tayang", Object.keys(tayang).length]];
+  bagi[2].innerHTML = `<div class="angka">${data.map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join("")}</div>${semua.map(([id, s]) => `<div class="item"><div class="item-info"><strong>${esc(s.judul)}</strong><br>${s.sold ? "SOLD" : "READY"} • Modal ${uang[id]?.beli ? rp(uang[id].beli) : "-"} • Jual ${s.sold && uang[id]?.jual ? rp(uang[id].jual) : "-"}</div><button type="button" class="btn" data-isi="${esc(id)}">Isi harga</button></div>`).join("")}`;
+  bagi[1].innerHTML = `<h3>Menunggu persetujuan</h3>${Object.entries(antri).map(([i, d]) => kartu(i, d, "antri")).join("") || '<p class="hint">Kosong.</p>'}<h3>Sedang tayang</h3>${Object.entries(tayang).map(([i, d]) => kartu(i, d, "tayang")).join("") || '<p class="hint">Kosong.</p>'}`;
+};
+bagi[2].onclick = (e) => e.target.dataset.isi && isi(e.target.dataset.isi);
+bagi[1].onclick = (e) => {
+  const act = e.target.dataset.jp;
+  if (!act) return;
+  const id = e.target.closest(".card").dataset.id;
+  if (act === "ok") update(ref(db), { [`japost/${id}`]: antri[id], [`japost_antri/${id}`]: null }).catch(gagal);
+  else if (confirm("Yakin?")) remove(ref(db, `${act === "tolak" ? "japost_antri" : "japost"}/${id}`)).catch(gagal);
+};
+onValue(ref(db, "stok_akun"), (s) => { stok = s.val() || {}; gambar(); });
+onValue(ref(db, "japost"), (s) => {
+  tayang = s.val() || {};
+  $("jpList").innerHTML = Object.entries(tayang).reverse().map(([i, d]) => kartu(i, d)).join("") || '<p class="empty">Belum ada postingan.</p>';
+  gambar();
+}, () => { $("jpList").innerHTML = '<p class="empty">Japost belum aktif.</p>'; });
+onAuthStateChanged(auth, (u) => {
+  lepas.forEach((f) => f()); lepas = []; uang = {}; antri = {};
+  if (u?.email === "icaanz01@gmail.com") lepas = [
+    onValue(ref(db, "japost_antri"), (s) => { antri = s.val() || {}; gambar(); }, gagal),
+    onValue(ref(db, "keuangan"), (s) => { uang = s.val() || {}; gambar(); }, gagal)
+  ];
+  gambar();
+});
+</script>
 </body>
 </html>
