@@ -1184,3 +1184,158 @@ onAuthStateChanged(auth, (u) => {
 </script>
 </body>
 </html>
+<!-- TEMPEL SEMUA INI DI BARIS PALING BAWAH index.html -->
+<style>
+#statLama>*{display:none}
+#statBaru{display:none}
+#statLama:not([hidden])+#statBaru{display:grid}
+</style>
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const db = getDatabase(getApp()), auth = getAuth(getApp());
+const $ = (id) => document.getElementById(id);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (m) => `&#${m.charCodeAt(0)};`);
+const gagal = (e) => alert("Gagal: " + e.message);
+
+/* ===== Japost ===== */
+const REKBER = "0831-8544-6992";
+document.querySelector("#view-japost .awas").innerHTML = "<span>⚠️ <b>WAJIB pakai Rekber Shinji Hirako.</b> Jangan transfer langsung ke penjual. Postingan terhapus otomatis 2 hari setelah tayang.</span>";
+
+$("jpForm").insertAdjacentHTML("afterbegin", '<div class="row" style="justify-content:flex-end"><button type="button" class="close" aria-label="Tutup">✕</button></div>');
+$("jpForm").querySelector(".close").onclick = () => { $("jpForm").hidden = true; };
+
+const rapikan = () => document.querySelectorAll("#view-japost .card, #adminArea .card").forEach((c) => {
+  if (c.dataset.rapi) return;
+  c.dataset.rapi = 1;
+  const g = c.querySelector(".geser"), hint = c.querySelector(".hint");
+  if (g.children.length > 1) {
+    const bungkus = document.createElement("div");
+    bungkus.style.position = "relative";
+    g.before(bungkus);
+    bungkus.append(g);
+    bungkus.insertAdjacentHTML("beforeend", '<button type="button" class="arrow prev" data-geser="-1" aria-label="Sebelumnya">‹</button><button type="button" class="arrow next" data-geser="1" aria-label="Berikutnya">›</button>');
+  }
+  const tombol = c.querySelectorAll(".row a");
+  const no = tombol.length ? new URL(tombol[1].href).pathname.slice(1) : (hint.textContent.match(/\d{10,15}$/) || [])[0];
+  if (!no) return;
+  const pesan = `Saya ingin membeli akun ${c.querySelector("h3").textContent} (${c.querySelector(".now").textContent}) menggunakan Rekber Shinji Hirako (${REKBER})`;
+  const link = `https://wa.me/${no}?text=${encodeURIComponent(pesan)}`;
+  if (tombol.length) {
+    tombol[0].remove();
+    tombol[1].href = link;
+    tombol[1].className = "btn gold";
+    tombol[1].textContent = "Beli (chat penjual)";
+  } else hint.textContent = hint.textContent.replace(/ • \d+$/, "");
+  hint.insertAdjacentHTML("beforeend", ` • <a href="${esc(link)}" target="_blank" rel="noopener" style="color:var(--accent-text)">${esc(no.replace(/^62/, "0"))}</a>`);
+});
+[$("view-japost"), $("adminArea")].forEach((el) => new MutationObserver(rapikan).observe(el, { childList: true, subtree: true }));
+rapikan();
+
+/* Panah di kartu + foto besar dengan tombol X dan geser */
+document.addEventListener("click", (e) => {
+  const p = e.target.closest("[data-geser]");
+  if (p) {
+    const g = p.parentElement.querySelector(".geser"), n = g.children.length;
+    const i = (Math.round(g.scrollLeft / g.clientWidth) + Number(p.dataset.geser) + n) % n;
+    g.scrollTo({ left: i * g.clientWidth, behavior: "smooth" });
+    return;
+  }
+  if (!e.target.matches(".geser img")) return;
+  e.stopPropagation();
+  const list = [...e.target.parentElement.children].map((x) => x.src);
+  let i = list.indexOf(e.target.src), x0 = 0;
+  const z = document.createElement("div");
+  z.className = "zoom";
+  z.innerHTML = `<img alt="Foto"><button type="button" class="btn danger" data-x style="position:fixed;top:14px;right:14px">✕ Tutup</button>${list.length > 1 ? '<button type="button" class="arrow prev" data-z="-1">‹</button><button type="button" class="arrow next" data-z="1">›</button>' : ""}`;
+  const tampil = (d) => { i = (i + d + list.length) % list.length; z.firstChild.src = list[i]; };
+  tampil(0);
+  z.onclick = (ev) => { if (ev.target.dataset.x !== undefined) z.remove(); else if (ev.target.dataset.z) tampil(Number(ev.target.dataset.z)); };
+  z.ontouchstart = (ev) => { x0 = ev.touches[0].clientX; };
+  z.ontouchend = (ev) => { const d = x0 - ev.changedTouches[0].clientX; if (list.length > 1 && Math.abs(d) > 45) tampil(d > 0 ? 1 : -1); };
+  document.body.appendChild(z);
+}, true);
+
+/* ===== Japost hilang 2 hari setelah tayang ===== */
+const habis = (d) => Date.now() - (d.tayang || d.waktu || 0) >= 2 * 864e5;
+const bersihkan = () => {
+  Object.entries(tayang).filter(([, d]) => habis(d)).forEach(([id]) => {
+    document.querySelectorAll("#view-japost .card, #adminArea .card").forEach((c) => { if (c.dataset.id === id) c.remove(); });
+    // Yang boleh menghapus dari database cuma admin
+    if (auth.currentUser?.email === "icaanz01@gmail.com") remove(ref(db, `japost/${id}`)).catch(() => {});
+  });
+  if (!$("jpList").children.length) $("jpList").innerHTML = '<p class="empty">Belum ada postingan.</p>';
+};
+setInterval(bersihkan, 60000);
+$("adminArea").addEventListener("click", (e) => {
+  if (e.target.dataset.jp !== "ok") return;
+  e.stopPropagation();
+  const id = e.target.closest(".card").dataset.id;
+  if (antri[id]) update(ref(db), { [`japost/${id}`]: { ...antri[id], tayang: Date.now() }, [`japost_antri/${id}`]: null }).catch(gagal);
+}, true);
+
+/* ===== Statistik baru ===== */
+let stok = {}, uang = {}, antri = {}, tayang = {}, lepas = [];
+const lama = $("adminArea").lastElementChild;
+lama.id = "statLama";
+const baru = Object.assign(document.createElement("div"), { id: "statBaru", className: "admin" });
+lama.after(baru);
+const rp = (n) => (n < 0 ? "-" : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
+const angka = (t = "") => {
+  const m = String(t).toLowerCase().replace(/rp\.?|\s/g, "").match(/^(\d+(?:[.,]\d+)*)(juta|jt|ribu|rb|k)?/);
+  if (!m) return 0;
+  const n = /^\d{1,3}([.,]\d{3})+$/.test(m[1]) ? Number(m[1].replace(/[.,]/g, "")) : parseFloat(m[1].replace(",", "."));
+  return Math.round(n * (!m[2] ? 1 : m[2][0] === "j" ? 1e6 : 1e3));
+};
+/* Tanya modal (dan harga jual kalau sold). null = dibatalkan */
+const tanya = (id, sold) => {
+  const s = stok[id], k = uang[id] || {};
+  const beli = prompt(`${s.judul}\nHarga beli (modal) berapa?`, k.beli || "");
+  if (beli === null) return null;
+  const jual = sold ? prompt("Terjual berapa?", k.jual || s.harga) : "";
+  if (jual === null) return null;
+  return { judul: s.judul, beli: angka(beli), jual: angka(jual) };
+};
+const gambar = () => {
+  // Stok yang sudah sold sebelum update ini tidak punya tanda "baru", jadi tidak dihitung
+  const semua = Object.entries(stok).filter(([id, s]) => !s.sold || uang[id]?.baru);
+  const ready = semua.filter(([, s]) => !s.sold);
+  const laku = Object.entries(uang).filter(([id, k]) => k.baru && (!stok[id] || stok[id].sold)).map(([, k]) => k);
+  const jum = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
+  const omzet = jum(laku, (k) => k.jual), modal = jum(laku, (k) => k.beli);
+  const untung = jum(laku.filter((k) => k.jual), (k) => k.jual - (k.beli || 0));
+  const data = [["Total stok", semua.length], ["Ready", ready.length], ["Sold", semua.length - ready.length], ["Nilai stok ready", rp(jum(ready, ([, s]) => angka(s.harga)))], ["Modal stok ready", rp(jum(ready, ([id]) => uang[id]?.beli))], ["Omzet terjual", rp(omzet)], ["Modal terjual", rp(modal)], ["Keuntungan", rp(untung)], ["Japost menunggu", Object.keys(antri).length], ["Japost tayang", Object.values(tayang).filter((d) => !habis(d)).length]];
+  baru.innerHTML = `<div class="angka">${data.map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join("")}</div>${semua.map(([id, s]) => `<div class="item"><div class="item-info"><strong>${esc(s.judul)}</strong><br>${s.sold ? "SOLD" : "READY"} • Modal ${uang[id]?.beli ? rp(uang[id].beli) : "-"} • Jual ${s.sold && uang[id]?.jual ? rp(uang[id].jual) : "-"}</div><button type="button" class="btn" data-modal="${esc(id)}">${s.sold ? "Isi harga" : "Isi modal"}</button></div>`).join("")}`;
+};
+baru.onclick = (e) => {
+  const id = e.target.dataset.modal;
+  if (!id) return;
+  const v = tanya(id, stok[id].sold);
+  if (v) set(ref(db, `keuangan/${id}`), { ...v, baru: !!stok[id].sold }).catch(gagal);
+};
+/* Tombol Tandai SOLD / Jadikan Ready */
+$("adminArea").addEventListener("click", (e) => {
+  if (e.target.dataset.act !== "sold") return;
+  e.stopPropagation();
+  const id = e.target.closest(".item").dataset.id;
+  if (!stok[id]) return;
+  if (stok[id].sold) {
+    update(ref(db), { [`stok_akun/${id}/sold`]: false, [`keuangan/${id}/baru`]: false, [`keuangan/${id}/jual`]: 0 }).catch(gagal);
+  } else {
+    const v = tanya(id, true);
+    if (v) update(ref(db), { [`stok_akun/${id}/sold`]: true, [`keuangan/${id}`]: { ...v, baru: true } }).catch(gagal);
+  }
+}, true);
+onValue(ref(db, "stok_akun"), (s) => { stok = s.val() || {}; gambar(); });
+onValue(ref(db, "japost"), (s) => { tayang = s.val() || {}; bersihkan(); gambar(); }, () => {});
+onAuthStateChanged(auth, (u) => {
+  lepas.forEach((f) => f()); lepas = []; uang = {}; antri = {};
+  if (u?.email === "icaanz01@gmail.com") lepas = [
+    onValue(ref(db, "japost_antri"), (s) => { antri = s.val() || {}; gambar(); }, gagal),
+    onValue(ref(db, "keuangan"), (s) => { uang = s.val() || {}; gambar(); }, gagal)
+  ];
+  gambar();
+  if (u) bersihkan();
+});
+</script>
