@@ -179,6 +179,11 @@
       .sheet { border-radius: 24px; }
     }
   </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shinji Hirako Store — Pusat Akun Idaman" />
+  <meta property="og:description" content="Stok akun ready, Japost, dan rekber. Cek sekarang!" />
+  <meta property="og:url" content="https://shinji-store.my.id/" />
+  <meta property="og:image" content="https://shinji-store.my.id/preview.jpg" />
 </head>
 <body>
   <header>
@@ -686,7 +691,7 @@
       const many = photos.length + files.length >= 8;
       $("submitBtn").disabled = true;
       try {
-        for (const file of files) photos.push(await compress(file, many ? 820 : 1080, many ? 0.65 : 0.78));
+        for (const file of files) photos.push(await compress(file, 1280, 0.8));
       } catch (err) {
         alert(err.message);
       }
@@ -1338,4 +1343,135 @@ onAuthStateChanged(auth, (u) => {
   gambar();
   if (u) bersihkan();
 });
+</script>
+<!-- TAMBAHAN 2: tempel di baris paling bawah index.html -->
+<style>
+.media{aspect-ratio:4/3}
+.track img{object-fit:contain}
+.grid .card{border-radius:20px;border-color:rgba(255,102,117,.22)}
+.card .body{gap:8px}
+.card .body h3{font-weight:800}
+.card .now{font-size:1.12rem}
+.card .desc{-webkit-line-clamp:2}
+.chip.new{background:#facc15;color:#1a1400}
+#stokList .card.sold{display:none}
+#stokList:has(.card):not(:has(.card.ready))::after{content:"Belum ada stok ready di kategori ini.";grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
+.utama button.arrow{padding:0;width:36px;height:36px;bottom:auto;right:auto}
+.utama button.arrow.prev{left:8px}
+.utama button.arrow.next{right:8px}
+#naik{position:fixed;right:14px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:55;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.3rem;box-shadow:0 8px 22px #0009;cursor:pointer}
+</style>
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, onValue, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const db = getDatabase(getApp()), auth = getAuth(getApp());
+const $ = (id) => document.getElementById(id);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (m) => `&#${m.charCodeAt(0)};`);
+const adalahAdmin = () => auth.currentUser?.email === "icaanz01@gmail.com";
+const nav = document.querySelector(".tabs"), main = document.querySelector("main");
+let stok = {}, hitung = {}, aktif = "", lepas = null;
+
+const buka = (v) => {
+  document.querySelectorAll(".view").forEach((x) => x.classList.toggle("active", x.id === `view-${v}`));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.nav === v));
+  history.replaceState(null, "", `#${v}`);
+  scrollTo(0, 0);
+};
+
+/* Halaman akun terjual */
+main.insertAdjacentHTML("beforeend", '<section class="view" id="view-sold"><div class="section-head"><h2>Akun Terjual</h2><button type="button" class="btn" id="soldBalik">← Stok Ready</button></div><div class="grid" id="soldList"></div></section>');
+document.querySelector("#view-stok .section-head").insertAdjacentHTML("beforeend", '<button type="button" class="btn" id="soldBuka">Akun Terjual</button>');
+$("soldBuka").onclick = () => buka("sold");
+$("soldBalik").onclick = () => buka("stok");
+const gambarSold = () => {
+  const list = Object.values(stok).filter((s) => s.sold).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  $("soldBuka").textContent = `Akun Terjual (${list.length})`;
+  $("soldList").innerHTML = list.map((s) => `<article class="card sold"><div class="media">${s.photos?.[0] ? `<div class="track"><img src="${esc(s.photos[0])}" alt="" loading="lazy"></div>` : ""}<div class="sold-mark"><span>SOLD</span></div></div><div class="body"><h3>${esc(s.judul)}</h3><span class="now">${esc(s.harga)}</span></div></article>`).join("") || '<p class="empty">Belum ada akun terjual.</p>';
+};
+
+/* Menu jual akun */
+const tab = document.createElement("button");
+tab.type = "button"; tab.className = "tab"; tab.dataset.nav = "jual";
+tab.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Jual';
+nav.querySelector('[data-nav="link"]').before(tab);
+tab.onclick = () => buka("jual");
+const isian = [["Nama kamu", "input"], ["Game / judul akun", "input"], ["Harga yang diminta", "input"], ["Login via (Moonton, Google, FB, dll)", "input"], ["Spek akun", "textarea"], ["Catatan lain", "textarea"]];
+main.insertAdjacentHTML("beforeend", `<section class="view" id="view-jual"><form class="panel kotak" id="jualForm"><h2>Jual Akun ke Admin</h2><div class="awas">Jangan tulis password atau kode OTP di sini.</div>
+${isian.map(([l, t], i) => `<div class="field"><label>${l}</label><${t} data-l="${l}" ${i < 5 ? "required" : ""} ${t === "textarea" ? 'rows="3"></textarea>' : ">"}</div>`).join("")}
+<div class="field"><label>Screenshot (bebas)</label><input type="file" id="jualFoto" accept="image/*" multiple></div>
+<button class="btn gold">1. Kirim data ke WA Admin</button>
+<button type="button" class="btn" id="jualSS">2. Kirim screenshot</button>
+<p class="hint">Di tombol 2, pilih WhatsApp lalu chat admin (0831-8544-6992).</p></form></section>`);
+$("jualForm").onsubmit = (e) => {
+  e.preventDefault();
+  const isi = [...e.target.querySelectorAll("[data-l]")].map((x) => `${x.dataset.l}: ${x.value.trim() || "-"}`).join("\n");
+  open(`https://wa.me/6283185446992?text=${encodeURIComponent("Halo admin, saya mau jual akun.\n\n" + isi)}`, "_blank", "noopener");
+};
+$("jualSS").onclick = async () => {
+  const files = [...$("jualFoto").files];
+  if (!files.length) return alert("Pilih screenshot dulu.");
+  if (!navigator.canShare?.({ files })) return alert("HP/browser ini belum bisa. Lampirkan screenshot langsung di chat WA admin.");
+  try { await navigator.share({ files, text: "Screenshot akun yang mau dijual" }); } catch {}
+};
+
+/* Label BARU 24 jam */
+const labelBaru = () => document.querySelectorAll("#stokList .card.ready").forEach((c) => {
+  const t = stok[c.dataset.id]?.createdAt;
+  if (t && Date.now() - t < 864e5 && !c.querySelector(".new")) c.querySelector(".chips").insertAdjacentHTML("afterbegin", '<span class="chip new">BARU</span>');
+});
+new MutationObserver(labelBaru).observe($("stokList"), { childList: true });
+
+/* Hitung dilihat & klik beli (khusus admin yang bisa lihat) */
+const catat = (id, jenis) => {
+  if (!id || adalahAdmin()) return;
+  const kunci = `hit-${jenis}-${id}`;
+  try { if (sessionStorage.getItem(kunci)) return; sessionStorage.setItem(kunci, "1"); } catch {}
+  set(ref(db, `lihat/${id}/${jenis}`), increment(1)).catch(() => {});
+};
+new MutationObserver(() => {
+  if (!$("detailModal").classList.contains("open")) return;
+  aktif = Object.keys(stok).find((i) => stok[i].judul === $("detailTitle").textContent && stok[i].harga === $("detailNow").textContent);
+  catat(aktif, "dilihat");
+}).observe($("detailModal"), { attributes: true, attributeFilter: ["class"] });
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#detailBuy")) catat(aktif, "beli");
+  else if (e.target.closest("#stokList a.gold")) catat(e.target.closest(".card").dataset.id, "beli");
+}, true);
+const tampilHitung = () => document.querySelectorAll("#manageList .item").forEach((el) => {
+  let k = el.querySelector(".klik");
+  if (!k) { k = Object.assign(document.createElement("div"), { className: "klik hint" }); el.querySelector(".item-info").append(k); }
+  const h = hitung[el.dataset.id] || {};
+  k.textContent = `👁 Dilihat ${h.dilihat || 0} • 🛒 Klik beli ${h.beli || 0}`;
+});
+new MutationObserver(tampilHitung).observe($("manageList"), { childList: true });
+onAuthStateChanged(auth, () => {
+  lepas?.(); lepas = null; hitung = {};
+  if (adalahAdmin()) lepas = onValue(ref(db, "lihat"), (s) => { hitung = s.val() || {}; tampilHitung(); }, () => {});
+});
+
+/* Foto detail bisa digeser */
+const utama = document.querySelector(".utama");
+const geser = (d) => {
+  const f = [...$("detailGallery").querySelectorAll("img")];
+  if (f.length > 1) f[(f.findIndex((x) => x.classList.contains("pilih")) + d + f.length) % f.length].click();
+};
+[["prev", "‹", -1], ["next", "›", 1]].forEach(([c, t, d]) => {
+  const b = Object.assign(document.createElement("button"), { type: "button", className: `arrow ${c}`, textContent: t });
+  b.onclick = (e) => { e.stopPropagation(); geser(d); };
+  utama.append(b);
+});
+let x0 = 0;
+utama.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+utama.addEventListener("touchend", (e) => { const d = x0 - e.changedTouches[0].clientX; if (Math.abs(d) > 45) geser(d > 0 ? 1 : -1); }, { passive: true });
+
+/* Tombol ke atas */
+const naik = Object.assign(document.createElement("button"), { id: "naik", type: "button", textContent: "↑", hidden: true });
+naik.setAttribute("aria-label", "Ke atas");
+naik.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+document.body.append(naik);
+addEventListener("scroll", () => { naik.hidden = scrollY < 500; }, { passive: true });
+
+onValue(ref(db, "stok_akun"), (s) => { stok = s.val() || {}; gambarSold(); labelBaru(); });
+if (location.hash === "#jual" || location.hash === "#sold") buka(location.hash.slice(1));
 </script>
