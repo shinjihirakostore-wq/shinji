@@ -1475,3 +1475,122 @@ addEventListener("scroll", () => { naik.hidden = scrollY < 500; }, { passive: tr
 onValue(ref(db, "stok_akun"), (s) => { stok = s.val() || {}; gambarSold(); labelBaru(); });
 if (location.hash === "#jual" || location.hash === "#sold") buka(location.hash.slice(1));
 </script>
+<!-- TAMBAHAN 3 -->
+<style>
+#pintu{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;place-items:center;animation:hilang 0s 1.5s forwards}
+#pintu i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,#3a060f,#0b0b0f);animation:buka .6s .8s ease-in forwards}
+#pintu i:first-child{left:0;border-right:3px solid #d81f3c;--x:-101%}
+#pintu i:nth-child(2){right:0;border-left:3px solid #d81f3c;--x:101%}
+#pintu img{position:relative;width:150px;animation:hilang 0s .8s forwards}
+@keyframes buka{to{transform:translateX(var(--x))}}
+@keyframes hilang{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#pintu{display:none}}
+#kiko{position:fixed;left:8px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+#kiko button{pointer-events:auto;border:0;background:none;width:62px;cursor:pointer}
+#kiko p{background:#fff;color:#17171f;font-size:.75rem;font-weight:800;padding:8px 11px;border-radius:14px 14px 14px 3px;max-width:210px;margin-bottom:30px}
+.grid .card.t-p{border:2px solid #b87333}
+.grid .card.t-n{border:2px solid #c3cbd6}
+.grid .card.t-s{border:2px solid #facc15;box-shadow:0 0 18px #facc1555}
+.chip.kelas{background:#000;border:1px solid currentColor}
+.t-p .kelas{color:#e0a06a}.t-n .kelas{color:#dbe3ee}.t-s .kelas{color:#facc15}
+.t-s .media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#fff5 50%,transparent 60%);transform:translateX(-100%);animation:kilau 2.8s infinite}
+@keyframes kilau{55%,100%{transform:translateX(100%)}}
+</style>
+<div id="pintu" aria-hidden="true"><i></i><i></i><img class="kikoImg" alt=""></div>
+<div id="kiko"><button type="button" aria-label="Kiko"><img class="kikoImg" alt="Maskot Kiko"></button><p></p></div>
+<script>
+(() => {
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 15 210 235" width="420" height="470"><path d="M152 208C214 222 232 166 205 130C204 164 184 178 150 178Z" fill="#d81f3c"/><path d="M205 130C222 146 224 164 218 178C206 170 203 154 205 130Z" fill="#fff3e6"/><path d="M78 226C76 180 92 154 120 154S164 180 162 226Q120 244 78 226Z" fill="#d81f3c"/><path d="M100 172Q120 164 140 172Q138 214 120 222Q102 214 100 172Z" fill="#fff3e6"/><path d="M58 94L52 26L108 60ZM182 94L188 26L132 60Z" fill="#d81f3c"/><path d="M66 74L63 42L92 60ZM174 74L177 42L148 60Z" fill="#3a060f"/><path d="M120 52C166 52 192 84 194 114L208 134L180 138C166 158 146 168 120 168S74 158 60 138L32 134L46 114C48 84 74 52 120 52Z" fill="#f0435b"/><path d="M60 138C68 116 98 118 120 140C142 118 172 116 180 138C166 158 146 168 120 168S74 158 60 138Z" fill="#fff3e6"/><g fill="#17171f"><ellipse cx="92" cy="112" rx="9" ry="12"/><ellipse cx="148" cy="112" rx="9" ry="12"/><path d="M111 135Q120 130 129 135Q120 147 111 135Z"/></g><circle cx="95" cy="107" r="3.5" fill="#fff"/><circle cx="151" cy="107" r="3.5" fill="#fff"/><path d="M108 150Q120 160 132 150" fill="none" stroke="#17171f" stroke-width="3"/><g fill="none" stroke="#facc15" stroke-width="8"><circle cx="72" cy="196" r="15"/><path d="M87 196H132M119 196V209M131 196V205"/></g><circle cx="93" cy="196" r="12" fill="#f0435b"/></svg>';
+window.KIKO = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SVG);
+document.querySelectorAll(".kikoImg").forEach((i) => { i.src = window.KIKO; });
+
+})();
+</script>
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const db = getDatabase(getApp()), $ = (id) => document.getElementById(id);
+const KIKO = window.KIKO;
+
+/* Kiko ngomong sesuai halaman */
+const ucapan = { stok: "Halo! Cari akun apa hari ini?", japost: "Pakai rekber, ya! Jangan transfer langsung ke penjual.", jual: "Jangan tulis password atau kode OTP, ya.", sold: "Ini yang sudah punya tuan baru.", link: "Link resmi toko cuma di sini.", about: "Masih bingung? Baca FAQ dulu." };
+const balon = $("kiko").querySelector("p");
+let halaman = "", jeda;
+const bicara = () => {
+  balon.textContent = ucapan[halaman] || ""; balon.hidden = !ucapan[halaman];
+  clearTimeout(jeda); jeda = setTimeout(() => { balon.hidden = true; }, 4500);
+};
+const cek = () => {
+  const v = document.querySelector(".view.active")?.id.slice(5);
+  if (v === halaman) return;
+  halaman = v; $("kiko").hidden = v === "admin"; bicara();
+};
+new MutationObserver(cek).observe(document.querySelector("main"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+cek();
+$("kiko").querySelector("button").onclick = bicara;
+
+/* Kartu koleksi */
+const harga = (t) => {
+  const m = String(t).toLowerCase().replace(/rp\.?|\s/g, "").match(/^(\d+(?:[.,]\d+)*)(juta|jt|ribu|rb|k)?/);
+  if (!m) return 0;
+  const n = /^\d{1,3}([.,]\d{3})+$/.test(m[1]) ? Number(m[1].replace(/[.,]/g, "")) : parseFloat(m[1].replace(",", "."));
+  return Math.round(n * (!m[2] ? 1 : m[2][0] === "j" ? 1e6 : 1e3));
+};
+const kelas = () => document.querySelectorAll("#stokList .card").forEach((c) => {
+  if (c.querySelector(".kelas")) return;
+  const h = harga(c.querySelector(".now").textContent);
+  const [k, nama] = h >= 1e6 ? ["t-s", "★ Sultan"] : h >= 5e5 ? ["t-n", "Normal"] : h >= 1000 ? ["t-p", "Pelajar"] : [];
+  if (!k) return;
+  c.classList.add(k);
+  c.querySelector(".chips").insertAdjacentHTML("afterbegin", `<span class="chip kelas">${nama}</span>`);
+});
+new MutationObserver(kelas).observe($("stokList"), { childList: true });
+kelas();
+
+/* Struk digital: tombol di stok yang SOLD (Atur Stok) */
+let stok = {};
+const tombolStruk = () => document.querySelectorAll("#manageList .item").forEach((el) => {
+  if (!stok[el.dataset.id]?.sold || el.querySelector("[data-struk]")) return;
+  el.querySelector(".row").insertAdjacentHTML("beforeend", '<button type="button" class="btn gold" data-struk>Struk</button>');
+});
+new MutationObserver(tombolStruk).observe($("manageList"), { childList: true });
+onValue(ref(db, "stok_akun"), (s) => { stok = s.val() || {}; tombolStruk(); });
+
+const buatStruk = async (s) => {
+  const pembeli = prompt("Nama/inisial pembeli (jangan isi nomor HP):", "");
+  if (pembeli === null) return;
+  const deal = prompt("Harga deal:", s.harga);
+  if (deal === null) return;
+  const kode = "SH-" + Date.now().toString(36).toUpperCase().slice(-6);
+  const c = Object.assign(document.createElement("canvas"), { width: 1080, height: 1350 }), x = c.getContext("2d");
+  const maskot = new Image(); maskot.src = KIKO; await maskot.decode();
+  x.fillStyle = "#14141a"; x.fillRect(0, 0, 1080, 1350);
+  x.strokeStyle = "#d81f3c"; x.lineWidth = 16; x.strokeRect(36, 36, 1008, 1278);
+  x.textAlign = "center";
+  const tulis = (t, y, ukuran, warna = "#f4f4f6") => { x.fillStyle = warna; x.font = `800 ${ukuran}px system-ui,sans-serif`; x.fillText(t, 540, y, 920); };
+  x.drawImage(maskot, 400, 70, 280, 313);
+  tulis("SHINJI HIRAKO STORE", 470, 58);
+  tulis("TRANSAKSI SELESAI ✓", 545, 40, "#86efac");
+  tulis(s.judul, 690, 54);
+  tulis(deal, 790, 80, "#ff6675");
+  tulis(`Pembeli: ${pembeli || "-"}`, 900, 40);
+  tulis(new Date().toLocaleDateString("id-ID", { dateStyle: "long" }), 965, 36, "#9b9ba7");
+  tulis(kode, 1120, 64, "#facc15");
+  tulis("shinji-store.my.id", 1240, 34, "#9b9ba7");
+  const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+  const file = new File([blob], `struk-${kode}.png`, { type: "image/png" });
+  const z = document.createElement("div");
+  z.className = "zoom";
+  z.innerHTML = `<div style="display:grid;gap:10px;justify-items:center;padding:16px"><img alt="Struk" style="max-height:72vh" src="${c.toDataURL()}"><div class="row"><a class="btn gold" download="${file.name}">Simpan</a><button type="button" class="btn">Bagikan</button><button type="button" class="btn danger">✕ Tutup</button></div></div>`;
+  z.querySelector("a").href = URL.createObjectURL(blob);
+  const [bagi, tutup] = z.querySelectorAll("button");
+  bagi.onclick = () => navigator.canShare?.({ files: [file] }) ? navigator.share({ files: [file] }).catch(() => {}) : alert("Pakai tombol Simpan, lalu kirim dari galeri.");
+  tutup.onclick = () => z.remove();
+  document.body.append(z);
+};
+$("manageList").addEventListener("click", (e) => {
+  if (!e.target.matches("[data-struk]")) return;
+  const s = stok[e.target.closest(".item").dataset.id];
+  if (s) buatStruk(s);
+});
+</script>
